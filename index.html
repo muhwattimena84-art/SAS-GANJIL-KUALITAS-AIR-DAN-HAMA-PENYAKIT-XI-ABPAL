@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SISTEM UJIAN DIGITAL SAS GANJIL 2026/2027 - SMK Waliwa Laimu</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & PALET WARNA (BIRU LAUT, TOSKA, PUTIH, AKSEN HIJAU)
+       ========================================================================== */
+    :root {
+      --navy: #0a365c;
+      --ocean: #0e6ba8;
+      --ocean-light: #1e88c7;
+      --tosca: #0d9488;
+      --tosca-light: #ccfbf1;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --bg-main: #f0f7fa;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --shadow-sm: 0 2px 6px rgba(10, 54, 92, 0.06);
+      --shadow-md: 0 6px 18px rgba(10, 54, 92, 0.10);
+      --shadow-lg: 0 12px 28px rgba(10, 54, 92, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGASI UTAMA
+       ========================================================================== */
+    header.app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 65%, var(--tosca) 100%);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      background: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      padding: 3px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .brand-title p {
+      font-size: 0.82rem;
+      color: #e0f2fe;
+      margin-top: 2px;
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ==========================================================================
+       3. KONTAINER UTAMA & KARTU (CARD)
+       ========================================================================== */
+    main.app-main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2e8f0;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       4. TOMBOL, FORMULIR, BADGE & TABEL
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ocean), var(--tosca));
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: var(--ocean);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--tosca);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-ocean { background: #e0f2fe; color: var(--navy); }
+    .badge-tosca { background: var(--tosca-light); color: #115e59; }
+    .badge-green { background: var(--green-light); color: #166534; }
+    .badge-warning { background: var(--warning-light); color: #92400e; }
+    .badge-danger { background: var(--danger-light); color: #991b1b; }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       5. BERANDA & HERO BANNER
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 55%, var(--tosca) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-banner h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.88rem;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-box {
+      background: #f0fdfa;
+      border-left: 4px solid var(--tosca);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .alert-box {
+      background: var(--warning-light);
+      border-left: 4px solid var(--warning);
+      color: #78350f;
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1rem 0;
+      font-size: 0.86rem;
+    }
+
+    /* ==========================================================================
+       6. RUANG UJIAN PESERTA (CBT LAYOUT)
+       ========================================================================== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .exam-topbar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timer-badge {
+      background: #ffffff;
+      color: var(--navy);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .timer-badge.danger {
+      background: var(--danger);
+      color: #ffffff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .question-text table {
+      margin: 0.9rem 0;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+    }
+
+    .question-text table th {
+      background: var(--ocean);
+      color: #ffffff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.85rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .option-item:hover {
+      border-color: var(--ocean-light);
+      background: #f0f9ff;
+    }
+
+    .option-item.selected {
+      border-color: var(--tosca);
+      background: #f0fdfa;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--tosca);
+      color: #ffffff;
+    }
+
+    .nav-grid-numbers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .num-btn {
+      padding: 0.55rem 0.2rem;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+
+    .num-btn.answered {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .num-btn.active {
+      outline: 3px solid var(--ocean);
+      outline-offset: 1px;
+    }
+
+    /* ==========================================================================
+       7. DASHBOARD STAT CARDS & GRAFIK CANVAS
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      border-top: 4px solid var(--ocean);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.tosca { border-top-color: var(--tosca); }
+    .stat-card.green { border-top-color: var(--green); }
+    .stat-card.warning { border-top-color: var(--warning); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 0.25rem;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* ==========================================================================
+       8. SERTIFIKAT & MODAL DIALOG
+       ========================================================================== */
+    .certificate-frame {
+      background: #ffffff;
+      border: 12px double var(--navy);
+      border-radius: 8px;
+      padding: 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      background-image: radial-gradient(circle at top right, rgba(13, 148, 136, 0.06), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(14, 107, 168, 0.06), transparent 45%);
+    }
+
+    .cert-inner {
+      border: 2px solid var(--tosca);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .cert-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 2px;
+      margin: 0.5rem 0;
+    }
+
+    .cert-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--ocean);
+      border-bottom: 2px solid var(--navy);
+      display: inline-block;
+      padding: 0.25rem 2rem;
+      margin: 0.75rem 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.2s ease;
+    }
+
+    footer.app-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.84rem;
+      margin-top: 2rem;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIF & ATURAN CETAK (PRINT / SAVE PDF)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid, .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .certificate-frame {
+        padding: 1rem;
+      }
+      .cert-inner {
+        padding: 1.25rem;
+      }
+    }
+
+    @media print {
+      header.app-header, nav.main-nav, footer.app-footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      main.app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .certificate-frame {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* ==========================================================================
+       10. LAYAR KUNCI PELANGGARAN (PIN PENGAWAS & ALARM)
+       ========================================================================== */
+    .lock-screen-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(127, 29, 29, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      color: #ffffff;
+    }
+
+    .lock-screen-overlay.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      color: var(--text-main);
+      max-width: 480px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border-top: 8px solid var(--danger);
+    }
+
+    .alarm-pulse-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--danger-light);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: pulse 0.8s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER APLIKASI
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-box">
+        <div class="brand-logo" aria-label="Logo SMK Waliwa Laimu">
+          <!-- Logo Resmi SMK Waliwa Laimu (SVG Vektor Presisi 100% Offline) -->
+          <svg width="48" height="48" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldBlueHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="ribbonGoldHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+            </defs>
+            <!-- Perisai Utama -->
+            <path d="M100 14 C132 14 156 26 164 42 L164 118 C164 156 135 186 100 206 C65 186 36 156 36 118 L36 42 C44 26 68 14 100 14 Z" fill="url(#shieldBlueHdr)" stroke="#0369a1" stroke-width="3"/>
+            <!-- Pita Atas -->
+            <rect x="20" y="38" width="160" height="26" rx="8" fill="url(#ribbonGoldHdr)" stroke="#ca8a04" stroke-width="2"/>
+            <text x="100" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="9.5" fill="#0f172a" text-anchor="middle" letter-spacing="0.2">SEKOLAH MENENGAH KEJURUAN</text>
+            <!-- Kerang / Siput Laut Emas -->
+            <path d="M106 72 C114 70 118 76 115 84 C122 94 121 112 111 126 C105 134 100 141 97 141 C93 141 88 128 86 112 C84 95 92 80 106 72 Z" fill="#facc15" stroke="#422006" stroke-width="2.5"/>
+            <path d="M89 96 L115 86 M87 108 L118 96 M88 120 L115 110 M92 130 L109 124" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M96 78 L99 87 M102 74 L104 83" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Gelombang Laut -->
+            <path d="M32 140 Q52 131 72 140 T112 140 T152 140 Q162 144 168 140" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 146 Q56 137 76 146 T116 146 T156 146" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Pita Bawah -->
+            <rect x="34" y="153" width="132" height="25" rx="8" fill="url(#ribbonGoldHdr)" stroke="#ca8a04" stroke-width="2"/>
+            <text x="100" y="169" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#0f172a" text-anchor="middle" letter-spacing="0.3">SMK WALIWA LAIMU</text>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1 id="hdr-app-name">SISTEM UJIAN DIGITAL SAS GANJIL 2026/2027</h1>
+          <p id="hdr-school-sub">SMK Waliwa Laimu • Mapel: Kualitas Air dan Hama Penyakit (Kelas XI / Fase F)</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Menu Utama">
+        <button class="nav-btn active" data-target="view-beranda" onclick="navigate('view-beranda')">BERANDA</button>
+        <button class="nav-btn" data-target="view-ujian" onclick="navigate('view-ujian')">MULAI UJIAN</button>
+        <button class="nav-btn" data-target="view-hasil" onclick="navigate('view-hasil')">HASIL PESERTA</button>
+        <button class="nav-btn" data-target="view-sertifikat" onclick="navigate('view-sertifikat')">SERTIFIKAT</button>
+        <button class="nav-btn" data-target="view-dashboard" onclick="navigate('view-dashboard')">DASHBOARD GURU</button>
+        <button class="nav-btn" data-target="view-admin" onclick="navigate('view-admin')">ADMIN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ======================================================================
+         1. HALAMAN BERANDA
+         ====================================================================== -->
+    <section id="view-beranda" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.85rem;">
+              <div style="background:#ffffff; padding:6px; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.2); flex-shrink:0;">
+                <svg width="64" height="70" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M100 14 C132 14 156 26 164 42 L164 118 C164 156 135 186 100 206 C65 186 36 156 36 118 L36 42 C44 26 68 14 100 14 Z" fill="#29a8e0" stroke="#0369a1" stroke-width="3"/>
+                  <rect x="20" y="38" width="160" height="26" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <text x="100" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="9.5" fill="#0f172a" text-anchor="middle">SEKOLAH MENENGAH KEJURUAN</text>
+                  <path d="M106 72 C114 70 118 76 115 84 C122 94 121 112 111 126 C105 134 100 141 97 141 C93 141 88 128 86 112 C84 95 92 80 106 72 Z" fill="#facc15" stroke="#422006" stroke-width="2.5"/>
+                  <path d="M89 96 L115 86 M87 108 L118 96 M88 120 L115 110 M92 130 L109 124" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M96 78 L99 87 M102 74 L104 83" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M32 140 Q52 131 72 140 T112 140 T152 140 Q162 144 168 140" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M36 146 Q56 137 76 146 T116 146 T156 146" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <rect x="34" y="153" width="132" height="25" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <text x="100" y="169" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#0f172a" text-anchor="middle">SMK WALIWA LAIMU</text>
+                </svg>
+              </div>
+              <div>
+                <span class="hero-tag" id="hero-status-badge" style="margin-bottom:0.35rem;">STATUS UJIAN: AKTIF</span>
+                <div style="font-weight:800; font-size:1.05rem; color:#fde047; letter-spacing:0.5px;">SMK WALIWA LAIMU</div>
+              </div>
+            </div>
+            <h2 id="hero-title">SISTEM UJIAN DIGITAL SAS GANJIL 2026/2027</h2>
+            <p style="color:#e0f2fe; margin-bottom:1.25rem; font-size:0.98rem;">
+              Asesmen Sumatif Akhir Semester (SAS) Ganjil Kurikulum Merdeka Berbasis Komputer Offline.<br/>
+              <strong>Satuan Pendidikan:</strong> <span id="hero-school">SMK Waliwa Laimu</span>
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button class="btn btn-success" style="padding:0.8rem 1.5rem; font-size:1rem;" onclick="navigate('view-ujian')">
+                ▶ MULAI UJIAN SEKARANG
+              </button>
+              <button class="btn btn-outline" style="background:rgba(255,255,255,0.92);" onclick="navigate('view-hasil')">
+                📄 CEK HASIL & SERTIFIKAT
+              </button>
+            </div>
+          </div>
+
+          <div class="meta-card">
+            <h3 style="font-size:1rem; margin-bottom:0.6rem; border-bottom:1px solid rgba(255,255,255,0.25); padding-bottom:0.4rem;">
+              📋 Identitas Asesmen
+            </h3>
+            <div class="meta-row"><span>Satuan Pendidikan</span><strong id="meta-school">SMK Waliwa Laimu</strong></div>
+            <div class="meta-row"><span>Mata Pelajaran</span><strong id="meta-subject">Kualitas Air dan Hama Penyakit</strong></div>
+            <div class="meta-row"><span>Kelas / Fase</span><strong id="meta-class">XI / Fase F</strong></div>
+            <div class="meta-row"><span>Semester / TP</span><strong id="meta-sem">Ganjil / 2026/2027</strong></div>
+            <div class="meta-row"><span>Tanggal Pelaksanaan</span><strong id="meta-exam-date">01 Desember 2026</strong></div>
+            <div class="meta-row"><span>Guru Pengampu</span><strong id="meta-teacher">Masmianti Untung, S.Pi.</strong></div>
+            <div class="meta-row"><span>Jumlah & Durasi</span><strong id="meta-duration">35 Soal (30 PG + 5 Essay) • 120 Menit</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1.2fr 1fr;">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📌 Petunjuk Pelaksanaan Ujian</h3>
+          </div>
+          <ol style="padding-left:1.3rem; font-size:0.92rem; display:flex; flex-direction:column; gap:0.55rem;">
+            <li>Pastikan perangkat (laptop/komputer/tablet/HP) dalam kondisi baterai cukup dan browser siap digunakan.</li>
+            <li>Klik menu <strong>MULAI UJIAN</strong>, kemudian isi data identitas peserta (Nama Lengkap, NIS/NISN, Kelas, dan Nomor Peserta) secara benar.</li>
+            <li>Jumlah soal adalah <strong>35 butir</strong> yang terdiri dari <strong>30 Pilihan Ganda</strong> (bobot total 60 poin) dan <strong>5 Essay</strong> (bobot total 40 poin).</li>
+            <li>Soal ditampilkan satu per satu. Jawaban tersimpan otomatis di memori perangkat setiap kali Anda memilih opsi atau mengetik uraian.</li>
+            <li><strong>Integritas Ujian:</strong> Selama ujian berlangsung, dilarang berpindah tab atau meninggalkan jendela ujian. Sistem akan mencatat pelanggaran apabila peserta meninggalkan halaman ujian.</li>
+            <li>Klik tombol <strong>SELESAI UJIAN</strong> setelah seluruh soal dipastikan terjawab. Setelah dikunci, jawaban tidak dapat diubah kembali.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎯 Capaian & Tujuan Pembelajaran</h3>
+          </div>
+          <ul style="padding-left:1.2rem; font-size:0.9rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <li><strong>TP 1:</strong> Menjelaskan teknik pengambilan sampel kualitas air berdasarkan jenis perairan (laut, air payau, dan air tawar) secara tepat dan sistematis.</li>
+            <li><strong>TP 2:</strong> Mengevaluasi kelayakan parameter kualitas air (fisika, kimia, dan biologi) untuk kegiatan budidaya perairan sesuai standar baku mutu.</li>
+            <li><strong>TP 3:</strong> Menganalisis pengelolaan kualitas air pada kolam budidaya perairan untuk menjaga kestabilan ekosistem biota.</li>
+            <li><strong>TP 4:</strong> Mengevaluasi hubungan antara krisis kualitas air dengan timbulnya hama/penyakit serta merumuskan strategi penanggulangannya.</li>
+          </ul>
+          <div class="alert-box" style="margin-top:1rem;">
+            <strong>Catatan Penyimpanan & Integritas:</strong> Aplikasi ini berjalan 100% offline menggunakan penyimpanan lokal browser (<em>LocalStorage</em>) pada perangkat yang digunakan. Guru/Admin wajib melakukan <strong>Backup Data (Ekspor JSON/CSV)</strong> secara berkala. Aplikasi berbasis browser offline berfungsi sebagai alat evaluasi mandiri dan tidak dapat menggantikan pengawasan langsung di ruang ujian secara mutlak.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. HALAMAN MULAI UJIAN & RUANG KERJA UJIAN
+         ====================================================================== -->
+    <section id="view-ujian" class="view-section">
+      <!-- TAHAP A: FORMULIR IDENTITAS PESERTA -->
+      <div id="exam-login-box" class="card" style="max-width:680px; margin:0 auto;">
+        <div class="card-header">
+          <h3 class="card-title">🧑‍🎓 Formulir Identitas Peserta Ujian</h3>
+          <span class="badge badge-tosca">SAS Ganjil 2026/2027</span>
+        </div>
+
+        <div id="exam-closed-banner" class="alert-box" style="display:none; background:var(--danger-light); border-color:var(--danger); color:#991b1b;">
+          <strong>⚠️ Ujian Sedang Dinonaktifkan:</strong> Guru/Admin saat ini menonaktifkan akses ujian. Silakan hubungi Ibu Masmianti Untung, S.Pi.
+        </div>
+
+        <form id="student-identity-form" onsubmit="handleIdentitySubmit(event)">
+          <div class="form-group">
+            <label for="inp-stu-name">Nama Lengkap Peserta *</label>
+            <input type="text" id="inp-stu-name" class="form-control" placeholder="Contoh: Ahmad Fauzan Latuconsina" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inp-stu-nis">NIS / NISN *</label>
+              <input type="text" id="inp-stu-nis" class="form-control" placeholder="Contoh: 24251001 / 0081234567" required />
+            </div>
+            <div class="form-group">
+              <label for="inp-stu-class">Kelas *</label>
+              <select id="inp-stu-class" class="form-control" required>
+                <option value="XI. ABPAL" selected>XI. ABPAL</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inp-stu-number">Nomor Peserta Ujian *</label>
+            <input type="text" id="inp-stu-number" class="form-control" placeholder="Contoh: SAS-26-001" required />
+          </div>
+
+          <div class="info-box">
+            <strong>Keterangan:</strong> Jika Anda sebelumnya sempat terputus saat mengerjakan ujian pada perangkat ini dengan NIS/NISN yang sama dan belum menekan Selesai, sistem akan memulihkan jawaban terakhir Anda secara otomatis.
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+            <button type="button" class="btn btn-outline" onclick="navigate('view-beranda')">Kembali</button>
+            <button type="submit" id="btn-pre-start" class="btn btn-primary">Lanjut ke Konfirmasi Ujian →</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAHAP B: RUANG UJIAN AKTIF -->
+      <div id="exam-workspace" style="display:none;">
+        <div class="exam-topbar">
+          <div>
+            <div style="font-size:0.82rem; color:#bae6fd;">Peserta Aktif:</div>
+            <strong id="active-stu-info" style="font-size:1rem;">-</strong>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <div id="violation-badge" class="badge badge-warning" style="font-size:0.82rem; padding:0.4rem 0.75rem;">
+              Pelanggaran Pindah Tab: 0x
+            </div>
+            <div id="exam-timer" class="timer-badge">⏱ 120:00</div>
+          </div>
+        </div>
+
+        <div class="exam-layout">
+          <!-- KOLOM SOAL -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge badge-ocean" id="q-number-badge">SOAL NO. 1 DARI 35</span>
+                <span class="badge badge-tosca" id="q-type-badge" style="margin-left:0.35rem;">PILIHAN GANDA</span>
+              </div>
+              <span id="q-save-indicator" style="font-size:0.8rem; color:var(--green); font-weight:600;">✓ Tersimpan otomatis</span>
+            </div>
+
+            <div id="q-stimulus-container" class="question-text"></div>
+
+            <!-- Wadah Pilihan Ganda -->
+            <div id="q-pg-container" class="options-list"></div>
+
+            <!-- Wadah Essay -->
+            <div id="q-essay-container" style="display:none;">
+              <label for="essay-answer-box" style="font-weight:700; color:var(--navy); display:block; margin-bottom:0.5rem;">
+                Tuliskan Jawaban Uraian Anda Secara Sistematis:
+              </label>
+              <textarea id="essay-answer-box" class="form-control" style="min-height:170px;" placeholder="Ketik jawaban analisis Anda di sini..." oninput="saveEssayAnswer(this.value)"></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.75rem; padding-top:1rem; border-top:1px solid #e2e8f0; flex-wrap:wrap; gap:0.75rem;">
+              <button type="button" id="btn-prev-q" class="btn btn-outline" onclick="changeQuestion(-1)">← Sebelumnya</button>
+              <div style="display:flex; gap:0.65rem;">
+                <button type="button" id="btn-next-q" class="btn btn-primary" onclick="changeQuestion(1)">Selanjutnya →</button>
+                <button type="button" id="btn-finish-exam" class="btn btn-danger" onclick="promptFinishExam()">✔ SELESAI UJIAN</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL NAVIGASI NOMOR -->
+          <div class="card">
+            <h4 style="font-size:0.95rem; color:var(--navy); margin-bottom:0.5rem;">Navigasi Nomor Soal</h4>
+            <div style="font-size:0.8rem; color:var(--text-muted); display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+              <span><strong style="color:var(--green);">■</strong> Dijawab (<span id="count-answered">0</span>)</span>
+              <span><strong style="color:#94a3b8;">□</strong> Belum (<span id="count-unanswered">35</span>)</span>
+            </div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--ocean); margin-top:0.5rem;">Pilihan Ganda (1–30)</div>
+            <div id="nav-grid-pg" class="nav-grid-numbers"></div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--tosca); margin-top:0.65rem;">Essay (31–35)</div>
+            <div id="nav-grid-essay" class="nav-grid-numbers"></div>
+            <button type="button" class="btn btn-danger" style="width:100%; margin-top:0.75rem;" onclick="promptFinishExam()">
+              Kumpulkan & Kunci Jawaban
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. HALAMAN HASIL PESERTA
+         ====================================================================== -->
+    <section id="view-hasil" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📊 Hasil Ujian Peserta SAS Ganjil 2026/2027</h3>
+          <div class="no-print" style="display:flex; gap:0.5rem;">
+            <input type="text" id="search-hasil-input" class="form-control" style="max-width:260px;" placeholder="Cari Nama atau NIS/NISN..." oninput="renderHasilTable()" />
+          </div>
+        </div>
+
+        <div class="info-box no-print">
+          <strong>Informasi Penilaian:</strong> Nilai Pilihan Ganda dihitung otomatis (maksimal 60 poin). Nilai Essay (maksimal 40 poin) dinilai oleh Guru Mata Pelajaran melalui Dashboard Guru berdasarkan rubrik penilaian. Nilai Akhir = Nilai PG + Nilai Essay (100 poin).
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Peserta</th>
+                <th>NIS/NISN</th>
+                <th>Kelas</th>
+                <th>Nilai PG (Maks 60)</th>
+                <th>Status & Nilai Essay (Maks 40)</th>
+                <th>Nilai Akhir</th>
+                <th>Predikat</th>
+                <th>Waktu Ujian</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="hasil-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Area Cetak Bukti Hasil Individu -->
+      <div id="individual-print-area" class="card" style="display:none;">
+        <div class="card-header no-print">
+          <h3 class="card-title">🖨️ Pratinjau Cetak Bukti Hasil Ujian Peserta</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('individual-print-area').style.display='none'">Tutup</button>
+          </div>
+        </div>
+        <div id="individual-print-content"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. HALAMAN SERTIFIKAT
+         ====================================================================== -->
+    <section id="view-sertifikat" class="view-section">
+      <div class="card no-print">
+        <div class="card-header">
+          <h3 class="card-title">🏅 Cetak Sertifikat / Bukti Keikutsertaan Ujian</h3>
+        </div>
+        <div class="form-grid" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="select-cert-student">Pilih Peserta yang Telah Menyelesaikan Ujian:</label>
+            <select id="select-cert-student" class="form-control" onchange="renderCertificate()"></select>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF Sertifikat</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="certificate-display-wrapper"></div>
+    </section>
+
+    <!-- ======================================================================
+         5. DASHBOARD GURU (MONITORING, GRAFIK, KOREKSI ESSAY, REKAP)
+         ====================================================================== -->
+    <section id="view-dashboard" class="view-section">
+      <!-- Autentikasi Guru -->
+      <div id="teacher-login-gate" class="card" style="max-width:460px; margin:1rem auto;">
+        <div class="card-header">
+          <h3 class="card-title">🔐 Login Dashboard Guru</h3>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+          Halaman ini khusus untuk Guru Mata Pelajaran (<strong>Masmianti Untung, S.Pi.</strong>) untuk memantau statistik, mengoreksi jawaban essay, dan melihat kunci pembahasan.
+        </p>
+        <form onsubmit="handleStaffLogin(event, 'teacher')">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="teacher-user" class="form-control" placeholder="Masukkan username guru" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="teacher-pass" class="form-control" placeholder="Masukkan password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Masuk ke Dashboard Guru</button>
+        </form>
+      </div>
+
+      <!-- Konten Dashboard Guru -->
+      <div id="teacher-dashboard-content" style="display:none;">
+        <div class="card-header" style="background:#fff; padding:1rem 1.25rem; border-radius:var(--radius-md); margin-bottom:1.25rem; box-shadow:var(--shadow-sm);">
+          <div>
+            <h2 style="font-size:1.25rem; color:var(--navy);">Dashboard Evaluasi Guru Mata Pelajaran</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Guru: Masmianti Untung, S.Pi. • SMK Waliwa Laimu</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" onclick="exportCSV()">📥 Unduh Rekap CSV</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak Daftar Nilai</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutStaff()">Keluar</button>
+          </div>
+        </div>
+
+        <!-- Statistik Ringkas -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Peserta Terdaftar/Ujian</div>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Sudah Mengerjakan</div>
+            <div class="stat-value" id="stat-done">0</div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-label">Belum Mengerjakan</div>
+            <div class="stat-value" id="stat-pending">0</div>
+          </div>
+          <div class="stat-card tosca">
+            <div class="stat-label">Rata-Rata Nilai Akhir</div>
+            <div class="stat-value" id="stat-avg">0.0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Nilai Tertinggi</div>
+            <div class="stat-value" id="stat-max">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Nilai Terendah</div>
+            <div class="stat-value" id="stat-min">0</div>
+          </div>
+        </div>
+
+        <!-- Grafik Hasil Ujian (HTML5 Canvas Offline) -->
+        <div class="card no-print">
+          <div class="card-header">
+            <h3 class="card-title">📈 Grafik Distribusi Nilai Peserta</h3>
+          </div>
+          <div style="width:100%; overflow-x:auto;">
+            <canvas id="scoreChartCanvas" width="850" height="250" style="max-width:100%; height:auto; display:block; margin:0 auto;"></canvas>
+          </div>
+        </div>
+
+        <!-- Rekap Nilai PG & Essay + Koreksi Essay -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📝 Rekap Nilai & Penilaian Essay Peserta</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Peserta</th>
+                  <th>NIS/NISN</th>
+                  <th>Kelas</th>
+                  <th>PG (60)</th>
+                  <th>Essay (40)</th>
+                  <th>Nilai Akhir</th>
+                  <th>Predikat</th>
+                  <th>Pelanggaran Tab</th>
+                  <th class="no-print">Koreksi Essay</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-recap-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. HALAMAN ADMIN (PENGATURAN, BANK SOAL, PESERTA, BACKUP/RESTORE)
+         ====================================================================== -->
+    <section id="view-admin" class="view-section">
+      <!-- Login Admin -->
+      <div id="admin-login-gate" class="card" style="max-width:460px; margin:1rem auto;">
+        <div class="card-header">
+          <h3 class="card-title">⚙️ Login Administrator Ujian</h3>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1rem;">
+          Masuk untuk mengelola pengaturan SAS Ganjil, KKTP, Bank Soal 35 Nomor, Kunci Jawaban, Rubrik Essay, Daftar Peserta, dan Backup Data.
+        </p>
+        <form onsubmit="handleStaffLogin(event, 'admin')">
+          <div class="form-group">
+            <label>Username Admin</label>
+            <input type="text" id="admin-user" class="form-control" placeholder="Username" required />
+          </div>
+          <div class="form-group">
+            <label>Password Admin</label>
+            <input type="password" id="admin-pass" class="form-control" placeholder="Password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Masuk Panel Admin</button>
+        </form>
+      </div>
+
+      <!-- Konten Panel Admin -->
+      <div id="admin-panel-content" style="display:none;">
+        <div class="card-header" style="background:#fff; padding:1rem 1.25rem; border-radius:var(--radius-md); margin-bottom:1.25rem; box-shadow:var(--shadow-sm);">
+          <div>
+            <h2 style="font-size:1.25rem; color:var(--navy);">Panel Administrator Sistem Ujian Digital</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted);">SMK Waliwa Laimu • Kualitas Air dan Hama Penyakit</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="logoutStaff()">Keluar Admin</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('tab-settings', this)">1. Identitas, Durasi & KKTP</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab-questions', this)">2. Bank Soal & Kunci (35 Soal)</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab-students', this)">3. Daftar Peserta</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab-backup', this)">4. Rekap, Backup & Reset</button>
+        </div>
+
+        <!-- TAB 1: PENGATURAN UJIAN & KKTP -->
+        <div id="tab-settings" class="admin-tab-pane">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Pengaturan Identitas Ujian, Durasi & Status</h3>
+            </div>
+            <form onsubmit="saveExamSettings(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nama Aplikasi</label>
+                  <input type="text" id="set-app-name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Satuan Pendidikan</label>
+                  <input type="text" id="set-school" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Mata Pelajaran</label>
+                  <input type="text" id="set-subject" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Kelas / Fase</label>
+                  <input type="text" id="set-class" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Semester / Tahun Pelajaran</label>
+                  <input type="text" id="set-sem-year" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Tanggal Pelaksanaan Ujian</label>
+                  <input type="text" id="set-exam-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Guru Mata Pelajaran</label>
+                  <input type="text" id="set-teacher" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Durasi Ujian (Menit)</label>
+                  <input type="number" id="set-duration" class="form-control" min="10" max="240" required />
+                </div>
+                <div class="form-group">
+                  <label>Status Pelaksanaan Ujian</label>
+                  <select id="set-active" class="form-control">
+                    <option value="true">AKTIF (Peserta Dapat Mengerjakan)</option>
+                    <option value="false">NONAKTIF (Ujian Ditutup)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>PIN Buka Kunci Layar Pelanggaran</label>
+                  <input type="text" id="set-unlock-pin" class="form-control" maxlength="10" placeholder="Contoh: 2026" required />
+                </div>
+                <div class="form-group">
+                  <label>KKTP Sekolah (Batas Tuntas)</label>
+                  <input type="number" id="set-kktp" class="form-control" min="50" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Batas Minimal Predikat A</label>
+                  <input type="number" id="set-pred-a" class="form-control" min="70" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Batas Minimal Predikat B</label>
+                  <input type="number" id="set-pred-b" class="form-control" min="60" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Batas Minimal Predikat C</label>
+                  <input type="number" id="set-pred-c" class="form-control" min="50" max="100" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">💾 Simpan Semua Pengaturan</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2: BANK SOAL & KUNCI JAWABAN -->
+        <div id="tab-questions" class="admin-tab-pane" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Manajemen Bank Soal, Kunci Jawaban & Rubrik Essay</h3>
+              <button class="btn btn-success btn-sm" onclick="openQuestionModal()">+ Tambah Soal Baru</button>
+            </div>
+            <div id="bank-soal-summary" class="info-box"></div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Tipe</th>
+                    <th>Level</th>
+                    <th>TP</th>
+                    <th>Pertanyaan & Indikator</th>
+                    <th>Kunci / Rubrik</th>
+                    <th>Bobot</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-questions-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DAFTAR PESERTA -->
+        <div id="tab-students" class="admin-tab-pane" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Daftar Peserta Terdaftar (Opsional / Pra-Registrasi)</h3>
+            </div>
+            <form onsubmit="addRegisteredStudent(event)" class="form-grid" style="align-items:end; margin-bottom:1rem;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Nama Lengkap</label>
+                <input type="text" id="reg-name" class="form-control" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>NIS / NISN</label>
+                <input type="text" id="reg-nis" class="form-control" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Kelas</label>
+                <select id="reg-class" class="form-control" required>
+                  <option value="XI. ABPAL" selected>XI. ABPAL</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Nomor Peserta</label>
+                <input type="text" id="reg-num" class="form-control" placeholder="SAS-26-..." required />
+              </div>
+              <button type="submit" class="btn btn-primary">+ Tambah Peserta</button>
+            </form>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Nama Peserta</th>
+                    <th>NIS/NISN</th>
+                    <th>Kelas</th>
+                    <th>Nomor Peserta</th>
+                    <th>Status Ujian</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: REKAP, BACKUP, RESTORE & RESET -->
+        <div id="tab-backup" class="admin-tab-pane" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ekspor Data, Backup, Restore & Reset Sistem</h3>
+            </div>
+            <div class="form-grid">
+              <div class="card" style="margin-bottom:0; background:#f8fafc;">
+                <h4 style="color:var(--navy); margin-bottom:0.5rem;">📥 Unduh Rekap Nilai (CSV)</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Mengunduh seluruh rekap nilai pilihan ganda, essay, nilai akhir, dan predikat dalam format CSV (dapat dibuka di Excel).
+                </p>
+                <button class="btn btn-success" onclick="exportCSV()">Unduh Rekap Nilai (.CSV)</button>
+              </div>
+
+              <div class="card" style="margin-bottom:0; background:#f8fafc;">
+                <h4 style="color:var(--navy); margin-bottom:0.5rem;">💾 Backup Database Lengkap (JSON)</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Menyimpan seluruh bank soal, pengaturan, daftar peserta, dan hasil ujian ke file cadangan lokal.
+                </p>
+                <button class="btn btn-primary" onclick="backupJSON()">Ekspor Backup (.JSON)</button>
+              </div>
+
+              <div class="card" style="margin-bottom:0; background:#f8fafc;">
+                <h4 style="color:var(--navy); margin-bottom:0.5rem;">📤 Restore / Impor Data Ujian</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
+                  Memulihkan data ujian dari file backup JSON yang telah disimpan sebelumnya.
+                </p>
+                <input type="file" id="restore-file-input" accept=".json" class="form-control" style="margin-bottom:0.65rem;" />
+                <button class="btn btn-warning" onclick="restoreJSON()">Impor & Pulihkan Data</button>
+              </div>
+
+              <div class="card" style="margin-bottom:0; background:#fef2f2; border-color:#fecaca;">
+                <h4 style="color:var(--danger); margin-bottom:0.5rem;">⚠️ Atur Ulang Data Ujian</h4>
+                <p style="font-size:0.85rem; color:#7f1d1d; margin-bottom:1rem;">
+                  Menghapus jawaban peserta atau mengembalikan seluruh bank soal 35 nomor ke pengaturan awal pabrik.
+                </p>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button class="btn btn-danger btn-sm" onclick="confirmResetSubmissions()">Hapus Jawaban Peserta</button>
+                  <button class="btn btn-outline btn-sm" style="border-color:var(--danger); color:var(--danger);" onclick="confirmFactoryReset()">Reset Total ke Awal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <strong>SISTEM UJIAN DIGITAL SAS GANJIL 2026/2027</strong> — SMK Waliwa Laimu<br/>
+    Mata Pelajaran: Kualitas Air dan Hama Penyakit (Kelas XI / Fase F) • Guru Pengampu: Masmianti Untung, S.Pi.
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DIALOG UNIVERSAL (KONFIRMASI, PENILAIAN ESSAY, EDIT SOAL)
+       ======================================================================== -->
+  <div id="universal-modal" class="modal-backdrop">
+    <div class="modal-box" id="modal-box-content"></div>
+  </div>
+
+  <!-- ========================================================================
+       OVERLAY KUNCI LAYAR OTOMATIS SAAT KELUAR LAYAR UJIAN (PIN & ALARM)
+       ======================================================================== -->
+  <div id="violation-lock-overlay" class="lock-screen-overlay" role="dialog" aria-modal="true">
+    <div class="lock-card">
+      <div class="alarm-pulse-icon">🚨</div>
+      <h2 style="color:var(--danger); font-size:1.35rem; font-weight:800; margin-bottom:0.4rem;">
+        LAYAR UJIAN TERKUNCI OTOMATIS!
+      </h2>
+      <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0.85rem;">
+        Sistem mendeteksi Anda keluar dari layar ujian atau berpindah tab/aplikasi. Jawaban Anda tetap tersimpan aman, namun ujian dikunci sementara.
+      </p>
+      <div class="alert-box" style="text-align:left; background:var(--danger-light); border-color:var(--danger); color:#991b1b; margin-bottom:1rem;">
+        <strong>Peserta:</strong> <span id="lock-stu-name">-</span><br/>
+        <strong>Total Pelanggaran Tercatat:</strong> <span id="lock-violation-count">1</span> kali
+      </div>
+      <form onsubmit="unlockExamWithPin(event)">
+        <div class="form-group" style="text-align:left;">
+          <label for="inp-unlock-pin" style="color:var(--navy); font-weight:700;">
+            Masukkan PIN Pengawas / Guru untuk Membuka Kunci & Mematikan Alarm:
+          </label>
+          <input type="password" id="inp-unlock-pin" class="form-control" style="text-align:center; font-size:1.25rem; letter-spacing:4px; font-weight:800;" placeholder="••••" autocomplete="off" required />
+          <small id="lock-pin-error" style="color:var(--danger); font-weight:600; display:none; margin-top:4px;">PIN salah! Hubungi Guru / Pengawas Ujian.</small>
+        </div>
+        <button type="submit" class="btn btn-danger" style="width:100%; padding:0.75rem;">
+          🔓 BUKA KUNCI LAYAR & MATIKAN ALARM
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LOGIKA JAVASCRIPT MURNI (BANK SOAL 35 NOMOR + ENGINE CBT + DASHBOARD)
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. KONFIGURASI DEFAULT & BANK SOAL LENGKAP 35 NOMOR
+          Distribusi Tepat:
+          - PG Level 1: 12 soal (No. 1 - 12)
+          - PG Level 2: 10 soal (No. 13 - 22)
+          - PG Level 3: 8 soal  (No. 23 - 30)
+          - Essay Level 1: 2 soal (No. 31 - 32)
+          - Essay Level 2: 2 soal (No. 33 - 34)
+          - Essay Level 3: 1 soal (No. 35)
+       ======================================================================== */
+    const STORAGE_KEY = 'SAS_GANJIL_2026_WALIWA_LAIMU_V1';
+
+    const DEFAULT_SETTINGS = {
+      appName: 'SISTEM UJIAN DIGITAL SAS GANJIL 2026/2027',
+      school: 'SMK Waliwa Laimu',
+      subject: 'Kualitas Air dan Hama Penyakit',
+      classPhase: 'XI / Fase F',
+      semYear: 'Ganjil / 2026/2027',
+      examDate: '01 Desember 2026',
+      teacher: 'Masmianti Untung, S.Pi.',
+      durationMinutes: 120,
+      isExamActive: true,
+      kktp: 75,
+      predA: 90,
+      predB: 80,
+      predC: 75,
+      unlockPin: '2026',
+      adminUser: 'admin',
+      adminPass: 'waliwa2026',
+      teacherUser: 'masmianti',
+      teacherPass: 'guru2026'
+    };
+
+    const INITIAL_QUESTIONS = [
+      // ==================== PG LEVEL 1 (12 SOAL: NO 1 - 12) ====================
+      {
+        id: 'Q01', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 1',
+        indicator: 'Menjelaskan tujuan pembilasan botol sampel sebelum pengambilan sampel kualitas air.',
+        text: 'Sebelum mengambil sampel air di tambak udang vaname (perairan payau) untuk analisis parameter kimia, botol sampel wajib dibilas sebanyak 2–3 kali menggunakan air lokasi setempat. Tujuan utama prosedur tersebut adalah ....',
+        options: [
+          'Menurunkan suhu air di dalam botol agar sesuai dengan suhu ruang laboratorium',
+          'Menghilangkan sisa kontaminan atau zat pengganggu di dinding botol agar sampel representatif',
+          'Menambah kadar oksigen terlarut di dalam botol sebelum ditutup rapat',
+          'Mensterilkan botol dari seluruh bakteri patogen yang ada di perairan tambak',
+          'Mencegah terjadinya penguapan air sampel selama perjalanan menuju laboratorium'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Pembilasan botol sampel sebanyak 2–3 kali dengan air dari titik pengambilan bertujuan menyetarakan kondisi dinding wadah dan menghilangkan sisa bahan kimia/kontaminan agar sampel benar-benar mewakili kondisi perairan asli.'
+      },
+      {
+        id: 'Q02', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 1',
+        indicator: 'Mengidentifikasi alat pengambil sampel air pada kedalaman tertentu di perairan laut.',
+        text: 'Dalam kegiatan budidaya ikan kerapu pada Keramba Jaring Apung (KJA) di perairan laut dalam, teknisi perlu mengambil sampel air tepat pada kedalaman 5 meter tanpa tercampur air lapisan permukaan. Alat yang paling tepat digunakan adalah ....',
+        options: [
+          'Secchi disk',
+          'Plankton net',
+          'Water sampler tipe Van Dorn atau Nansen',
+          'Refraktometer tangan',
+          'Ekman grab sampler'
+        ],
+        answer: 2, points: 2,
+        explanation: 'Van Dorn atau Nansen water sampler dirancang khusus untuk mengambil sampel air pada kedalaman tertentu (diskrit) dengan mekanisme messenger penutup tabung sehingga tidak tercampur air dari lapisan atas.'
+      },
+      {
+        id: 'Q03', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 1',
+        indicator: 'Menjelaskan prosedur pengisian botol sampel untuk pengukuran oksigen terlarut (DO).',
+        text: 'Pada pengambilan sampel air kolam ikan nila (air tawar) untuk pengujian oksigen terlarut (DO) metode titrasi Winkler, botol BOD harus diisi hingga meluap dan ditutup tanpa menyisakan gelembung udara. Hal ini dilakukan karena ....',
+        options: [
+          'Gelembung udara dapat mempercepat pertumbuhan fitoplankton di dalam botol',
+          'Difusi oksigen dari gelembung udara akan mengubah konsentrasi DO asli sampel air',
+          'Tekanan udara di dalam botol dapat memecahkan botol kaca saat pengangkutan',
+          'Pereaksi mangan sulfat hanya bereaksi apabila tidak terdapat ruang kosong',
+          'Suhu air di dalam botol akan meningkat drastis jika terdapat rongga udara'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Adanya gelembung udara di dalam botol BOD menyebabkan pertukaran (difusi) oksigen antara udara dan air sampel sehingga hasil pengukuran DO menjadi bias dan tidak akurat.'
+      },
+      {
+        id: 'Q04', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 2',
+        indicator: 'Mengklasifikasikan parameter kualitas air golongan fisika, kimia, dan biologi.',
+        text: 'Dalam pemantauan kelayakan air budidaya ikan bandeng di tambak air payau, kelompok parameter yang seluruhnya termasuk ke dalam parameter kimia kualitas air adalah ....',
+        options: [
+          'Suhu, kecerahan, dan salinitas',
+          'pH, oksigen terlarut (DO), dan amonia (NH₃)',
+          'Kekeruhan, kelimpahan plankton, dan alkalinitas',
+          'Warna air, suhu, dan total padatan tersuspensi (TSS)',
+          'Kedalaman air, nitrit (NO₂⁻), dan kepadatan bakteri Vibrio'
+        ],
+        answer: 1, points: 2,
+        explanation: 'pH, oksigen terlarut (DO), dan amonia (NH₃) merupakan parameter kimia air. Suhu, kecerahan, kekeruhan, dan warna termasuk parameter fisika, sedangkan plankton dan bakteri termasuk parameter biologi.'
+      },
+      {
+        id: 'Q05', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 2',
+        indicator: 'Menyebutkan standar baku mutu salinitas optimal untuk pembesaran ikan nila.',
+        text: 'Ikan nila (Oreochromis niloticus) merupakan komoditas air tawar yang bersifat euryhaline, namun untuk pertumbuhan optimal pada budidaya kolam air tawar intensif, kisaran baku mutu salinitas yang ideal adalah ....',
+        options: [
+          '0 – 5 ppt',
+          '15 – 25 ppt',
+          '28 – 35 ppt',
+          '36 – 42 ppt',
+          '45 – 50 ppt'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Untuk budidaya ikan nila pada sistem air tawar, salinitas optimal berada pada kisaran 0–5 ppt agar energi osmoregulasi tidak terbuang dan dapat dialokasikan untuk pertumbuhan.'
+      },
+      {
+        id: 'Q06', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 2',
+        indicator: 'Menjelaskan fungsi kecerahan air dan alat ukurnya pada kolam budidaya.',
+        text: 'Kecerahan air pada tambak pembesaran udang vaname diukur menggunakan Secchi disk. Nilai kecerahan optimal sebesar 30–40 cm pada tambak udang menandakan bahwa ....',
+        options: [
+          'Air tambak bebas sepenuhnya dari mikroorganisme dan bahan organik',
+          'Kepadatan fitoplankton berada pada tingkat seimbang untuk menyuplai oksigen dan pakan alami',
+          'Kadar salinitas air tambak telah melebihi ambang batas toleransi udang',
+          'Dasar tambak mengalami pengendapan lumpur hitam yang sangat tebal',
+          'Kandungan amonia tak terionisasi berada pada tingkat yang mematikan'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Kecerahan 30–40 cm pada tambak udang vaname menunjukkan kelimpahan plankton yang ideal: cukup untuk fotosintesis penghasil oksigen dan peredam intensitas cahaya ke dasar, namun tidak terlalu pekat.'
+      },
+      {
+        id: 'Q07', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 3',
+        indicator: 'Menjelaskan fungsi pengapuran pada pengelolaan kualitas air kolam budidaya.',
+        text: 'Pemberian kapur pertanian (CaCO₃) atau dolomit pada pengelolaan air tambak bandeng dan udang bertujuan utama untuk ....',
+        options: [
+          'Menurunkan salinitas air tambak saat musim kemarau panjang',
+          'Meningkatkan pH air yang asam serta menyangga (buffer) fluktuasi pH harian melalui peningkatan alkalinitas',
+          'Membunuh seluruh fitoplankton hijau agar air menjadi jernih',
+          'Menurunkan suhu permukaan air kolam secara instan pada siang hari',
+          'Mengikat oksigen terlarut dari udara agar larut ke dasar kolam'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Pengapuran meningkatkan pH tanah dan air yang asam sekaligus menaikkan alkalinitas total sehingga air memiliki daya sangga (buffer) yang kuat terhadap perubahan pH drastis.'
+      },
+      {
+        id: 'Q08', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 3',
+        indicator: 'Mengidentifikasi fungsi aerator/kincir air dalam pengelolaan kolam budidaya.',
+        text: 'Pengoperasian kincir air (paddle wheel) secara teratur pada kolam budidaya ikan lele sistem bioflok maupun tambak udang intensif memiliki fungsi utama yaitu ....',
+        options: [
+          'Meningkatkan difusi oksigen ke dalam air, menciptakan arus, dan mengumpulkan lumpur ke bagian sentral pembuangan',
+          'Menaikkan kadar salinitas air tawar menyerupai kondisi air payau',
+          'Menurunkan suhu air hingga di bawah 15°C agar metabolisme ikan berhenti',
+          'Mengendapkan seluruh pakan pelet yang belum dimakan ke sudut kolam',
+          'Menghilangkan kebutuhan pergantian air sepanjang siklus pemeliharaan'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Kincir air meningkatkan luas kontak air dengan udara untuk mempercepat difusi oksigen (DO), mencegah stratifikasi suhu/oksigen, serta mengarahkan limbah organik ke central drain.'
+      },
+      {
+        id: 'Q09', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 3',
+        indicator: 'Menjelaskan tujuan penyiponan dasar kolam budidaya.',
+        text: 'Penyiponan (siphoning) dasar kolam pada pemeliharaan benih ikan kakap putih atau kolam terpal lele dilakukan secara rutin untuk ....',
+        options: [
+          'Menambah volume air baru bersalinitas tinggi ke dalam kolam',
+          'Membuang akumulasi sisa pakan dan feses di dasar kolam sebelum terurai menjadi amonia dan H₂S beracun',
+          'Merangsang pertumbuhan lumut sutera di seluruh dinding kolam',
+          'Meningkatkan kekeruhan air agar ikan tidak melihat bayangan predator',
+          'Mengurangi populasi bakteri nitrifikasi yang menempel pada dinding kolam'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Penyiponan mengangkat endapan limbah organik (sisa pakan dan feses) dari dasar kolam sehingga mencegah dekomposisi anaerob yang menghasilkan gas beracun seperti amonia (NH₃) dan hidrogen sulfida (H₂S).'
+      },
+      {
+        id: 'Q10', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 4',
+        indicator: 'Menjelaskan hubungan antara penurunan DO dan peningkatan kerentanan ikan terhadap penyakit.',
+        text: 'Krisis oksigen terlarut (DO < 2 mg/L) yang berlangsung berulang pada kolam ikan gurame dapat memicu serangan penyakit bakterial karena ....',
+        options: [
+          'Oksigen rendah membuat sisik ikan mengeras sehingga bakteri mudah menempel',
+          'Hipoksia menyebabkan stres fisiologis yang menekan sistem kekebalan tubuh (imunosupresi) ikan',
+          'Bakteri patogen hanya dapat hidup pada perairan yang sama sekali tidak memiliki oksigen',
+          'Penurunan DO secara langsung mengubah bakteri probiotik menjadi virus mematikan',
+          'Ikan akan berhenti berenang sehingga parasit tidak mampu mendekati tubuh ikan'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Kekurangan oksigen (hipoksia) memicu peningkatan hormon kortisol pada ikan (stres). Stres kronis menurunkan respons imun sehingga patogen oportunistik seperti Aeromonas mudah menginfeksi.'
+      },
+      {
+        id: 'Q11', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 4',
+        indicator: 'Mengidentifikasi jenis parasit yang sering menyerang ikan air tawar saat bahan organik tinggi.',
+        text: 'Ektoparasit protozoa bersilia berbentuk seperti lonceng atau cakram yang sering menyerang insang dan kulit benih ikan nila pada kolam air tawar dengan kandungan bahan organik tinggi adalah ....',
+        options: [
+          'Trichodina sp.',
+          'Argulus sp.',
+          'Lernaea sp.',
+          'Aeromonas hydrophila',
+          'Vibrio harveyi'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Trichodina sp. adalah ektoparasit protozoa berbentuk cakram bersilia yang berkembang pesat pada perairan tawar kaya bahan organik dan menyerang kulit serta lamela insang benih ikan.'
+      },
+      {
+        id: 'Q12', type: 'PG', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 4',
+        indicator: 'Menjelaskan prinsip biosekuriti dalam pencegahan penyakit budidaya perairan.',
+        text: 'Penerapan prinsip biosekuriti pada usaha pembesaran udang windu di tambak air payau bertujuan utama untuk ....',
+        options: [
+          'Mengobati udang yang sudah mengalami kematian massal akibat virus',
+          'Mencegah masuk, berkembang, dan menyebarnya agen patogen ke dalam maupun ke luar unit budidaya',
+          'Mengganti seluruh fungsi pakan buatan dengan pakan alami',
+          'Meningkatkan suhu air tambak di atas 35°C setiap siang hari',
+          'Menghilangkan kewajiban pemeriksaan kualitas air harian'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Biosekuriti adalah serangkaian tindakan pencegahan untuk memutus jalur masuk dan penyebaran patogen (virus, bakteri, parasit) pada lingkungan budidaya.'
+      },
+
+      // ==================== PG LEVEL 2 (10 SOAL: NO 13 - 22) ====================
+      {
+        id: 'Q13', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 1',
+        indicator: 'Menerapkan teknik penentuan titik dan waktu pengambilan sampel air tambak payau.',
+        text: 'Seorang siswa PKL diminta mengambil sampel air untuk mengukur fluktuasi harian pH dan oksigen terlarut (DO) pada tambak udang vaname seluas 2.500 m². Langkah pelaksanaan yang paling tepat dilakukan adalah ....',
+        options: [
+          'Mengambil sampel hanya di pintu pemasukan (inlet) pada pukul 12.00 WIT satu kali sehari',
+          'Mengambil sampel secara komposit dari beberapa titik (inlet, tengah, outlet) pada pagi hari (05.00–06.00) dan sore hari (14.00–15.00)',
+          'Mengambil sampel tepat di bagian dasar lumpur saat kincir air dimatikan pada tengah malam',
+          'Mengambil air permukaan di satu sudut tambak setelah hujan deras tanpa mencatat cuaca',
+          'Menyimpan sampel air di bawah sinar matahari langsung selama 3 jam sebelum diukur DO-nya'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Untuk mengetahui titik terendah dan tertinggi DO serta pH harian, pengambilan dilakukan pagi hari (sebelum fotosintesis dimulai) dan sore hari (puncak fotosintesis) pada beberapa titik representatif.'
+      },
+      {
+        id: 'Q14', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 1',
+        indicator: 'Menerapkan teknik pengawetan dan penanganan sampel air untuk analisis amonia.',
+        text: 'Dalam praktikum pengambilan sampel air laut di sekitar KJA ikan bawal bintang untuk uji kadar amonia total (TAN) di laboratorium sekolah yang berjarak 2 jam perjalanan, tindakan penanganan sampel yang benar adalah ....',
+        options: [
+          'Membiarkan botol sampel terbuka agar gas amonia menguap sebelum diuji',
+          'Menyimpan botol sampel tertutup rapat di dalam cool box bersuhu ±4°C dan gelap selama transportasi',
+          'Menambahkan bubuk kapur tohor ke dalam botol sampel agar pH menjadi 11',
+          'Mencampur sampel air laut dengan akuades dengan perbandingan 1:1 di lokasi',
+          'Memanaskan sampel hingga mendidih sebelum dimasukkan ke dalam cool box'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Penyimpanan sampel pada suhu rendah (±4°C) dan gelap dalam cool box menghambat aktivitas mikroba yang dapat mengubah konsentrasi senyawa nitrogen (amonia, nitrit, nitrat) selama transportasi.'
+      },
+      {
+        id: 'Q15', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 2',
+        indicator: 'Mengevaluasi kelayakan parameter kualitas air tambak udang vaname berdasarkan baku mutu.',
+        text: 'Hasil pengukuran kualitas air pagi hari pada tambak pembesaran udang vaname (umur 45 hari) menunjukkan data: Suhu 29°C, Salinitas 22 ppt, pH 7,9, DO 5,4 mg/L, dan Amonia tak terionisasi (NH₃) 0,03 mg/L. Berdasarkan baku mutu budidaya udang vaname, kondisi air tersebut adalah ....',
+        options: [
+          'Tidak layak karena salinitas 22 ppt terlalu rendah untuk udang vaname',
+          'Layak dan optimal untuk mendukung pertumbuhan udang vaname',
+          'Kritis karena suhu 29°C menyebabkan udang mengalami stres dingin',
+          'Berbahaya karena pH 7,9 bersifat sangat asam bagi molting udang',
+          'Tidak layak karena kadar DO 5,4 mg/L berada di bawah ambang minimal 8 mg/L'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Baku mutu budidaya udang vaname: suhu optimal 28–31°C, salinitas 15–25 ppt, pH 7,5–8,5, DO > 4 mg/L, dan NH₃ < 0,05 mg/L (ideal < 0,01–0,03). Seluruh parameter berada dalam rentang layak.'
+      },
+      {
+        id: 'Q16', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 2',
+        indicator: 'Mengevaluasi kelayakan kualitas air laut untuk budidaya kerapu macan di KJA.',
+        text: 'Lokasi rencana penempatan KJA ikan kerapu macan (Epinephelus fuscoguttatus) di perairan teluk memiliki data kualitas air: Salinitas 32 ppt, Suhu 29,5°C, DO 6,1 mg/L, pH 8,1, dan Kecerahan 4,5 meter, namun berjarak 50 meter dari muara sungai yang keruh saat hujan. Evaluasi kelayakan lokasi tersebut adalah ....',
+        options: [
+          'Sangat layak sepanjang tahun karena ikan kerapu menyukai air tawar dari muara',
+          'Parameter saat pengukuran layak, namun berisiko tinggi mengalami penurunan salinitas drastis dan sedimentasi saat musim hujan karena terlalu dekat muara sungai',
+          'Tidak layak karena salinitas 32 ppt dan pH 8,1 terlalu tinggi bagi ikan laut',
+          'Tidak layak karena kecerahan 4,5 meter menghambat ikan kerapu mencari makan',
+          'Layak penuh apabila keramba ditenggelamkan hingga menyentuh dasar lumpur muara'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Ikan kerapu macan membutuhkan perairan laut stabil (salinitas 30–34 ppt, pH 7,8–8,3, DO > 5 mg/L, kecerahan > 3 m). Kedekatan dengan muara sungai (50 m) berisiko menurunkan salinitas secara ekstrem dan membawa limpasan lumpur saat hujan.'
+      },
+      {
+        id: 'Q17', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 2',
+        indicator: 'Menghitung dan mengevaluasi proporsi amonia toksik (NH₃) pada kolam ikan mas.',
+        text: 'Pada kolam pembesaran ikan mas (Cyprinus carpio) air tawar dengan suhu 30°C, tercatat pH air meningkat menjadi 8,8 akibat blooming fitoplankton dengan kadar Total Ammonia Nitrogen (TAN) 1,2 mg/L. Dampak kimiawi yang terjadi di perairan kolam adalah ....',
+        options: [
+          'Seluruh amonia berubah menjadi ion amonium (NH₄⁺) yang sama sekali tidak berbahaya',
+          'Proporsi gas amonia tak terionisasi (NH₃) yang sangat beracun meningkat tajam karena pH dan suhu tinggi',
+          'Kadar oksigen terlarut (DO) turun menjadi 0 mg/L pada siang hari akibat pH 8,8',
+          'Salinitas air kolam meningkat secara otomatis akibat penguraian TAN',
+          'Nitrat berubah kembali menjadi gas nitrogen bebas di permukaan air'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Kesetimbangan NH₄⁺ ⇌ NH₃ + H⁺ sangat dipengaruhi pH dan suhu. Ketika pH naik (basa, > 8,5) dan suhu hangat, persentase NH₃ tak terionisasi yang bersifat toksik terhadap insang ikan meningkat tajam.'
+      },
+      {
+        id: 'Q18', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 3',
+        indicator: 'Menerapkan tindakan pengelolaan air setelah hujan lebat pada tambak air payau.',
+        text: 'Hujan lebat mengguyur tambak udang vaname selama 4 jam berturut-turut sehingga lapisan air tawar menutupi permukaan tambak, pH turun dari 8,0 menjadi 7,1, dan salinitas permukaan turun dari 24 ppt menjadi 14 ppt. Tindakan pengelolaan kualitas air yang paling tepat segera dilakukan adalah ....',
+        options: [
+          'Mematikan seluruh kincir air agar air hujan tidak bercampur dengan air tambak',
+          'Membuang lapisan air tawar permukaan melalui pintu pembuangan atas, menyalakan seluruh kincir air, dan mengaplikasikan kapur dolomit/CaCO₃ secara bertahap',
+          'Memberikan pakan ekstra sebanyak 2 kali lipat agar udang tidak kedinginan',
+          'Menambahkan pupuk urea untuk menumbuhkan plankton secara mendadak',
+          'Menguras habis seluruh air tambak hingga udang berada di dasar lumpur'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Air hujan bersifat asam dan ringan sehingga membentuk stratifikasi di permukaan. Membuang lapisan atas, mengaduk air dengan kincir untuk mencegah stratifikasi suhu/salinitas, dan mengapur untuk menaikkan kembali pH dan alkalinitas adalah langkah standar pengelolaan tambak.'
+      },
+      {
+        id: 'Q19', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 3',
+        indicator: 'Menerapkan manajemen probiotik dan rasio C:N pada kolam budidaya intensif.',
+        text: 'Untuk menekan akumulasi amonia dan nitrit pada kolam budidaya ikan lele padat tebar tinggi tanpa sering mengganti air, pembudidaya menambahkan molase (tetes tebu) dan bakteri heterotrof (Bacillus sp.). Prinsip pengelolaan kualitas air yang diterapkan adalah ....',
+        options: [
+          'Membentuk flok bakteri heterotrof dengan menyeimbangkan rasio C:N sehingga nitrogen anorganik diasimilasi menjadi protein sel bakteri',
+          'Mengendapkan seluruh ion kalsium dan magnesium ke dasar kolam',
+          'Menurunkan suhu air kolam melalui reaksi endotermik antara molase dan amonia',
+          'Membunuh seluruh bakteri nitrifikasi dengan menurunkan kadar oksigen kolam',
+          'Mengubah pH air kolam menjadi sangat asam (pH 4,5) agar amonia menguap'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Penambahan sumber karbon organik (molase) meningkatkan rasio C:N (ideal 12:1–15:1) sehingga bakteri heterotrof mengasimilasi amonia (nitrogen anorganik) menjadi biomassa bioflok yang bermanfaat sebagai pakan tambahan.'
+      },
+      {
+        id: 'Q20', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 3',
+        indicator: 'Menentukan tindakan pengelolaan saat terjadi blooming fitoplankton pada kolam air tawar.',
+        text: 'Kolam pembesaran ikan patin mengalami warna hijau pekat (blooming Microcystis) dengan kecerahan hanya 12 cm dan fluktuasi pH ekstrem (pagi 6,8 dan sore 9,2). Langkah pengelolaan kualitas air yang paling tepat adalah ....',
+        options: [
+          'Menambahkan pupuk TSP dan urea agar populasi plankton semakin padat',
+          'Mengurangi dosis pemberian pakan sementara, melakukan pergantian air sebagian (water exchange) bertahap, serta mengoperasikan aerasi penuh pada malam hari',
+          'Menutup seluruh permukaan kolam dengan terpal hitam selama 7 hari penuh',
+          'Menghentikan aerasi pada malam hari agar plankton tidak mengalami stres',
+          'Menebarkan garam dapur sebanyak 50 kg/m² ke dalam kolam air tawar'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Blooming plankton menyebabkan konsumsi oksigen sangat tinggi pada malam hari (respirasi) dan lonjakan pH pada sore hari. Pergantian air sebagian untuk mengencerkan kepadatan plankton, pengurangan input nutrien (pakan), dan aerasi malam hari mencegah kematian massal akibat deplesi DO dini hari.'
+      },
+      {
+        id: 'Q21', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 4',
+        indicator: 'Menerapkan penanganan penyakit ektoparasit pada ikan laut di KJA.',
+        text: 'Ikan kerapu bebek di KJA laut menunjukkan gejala berenang menggesek-gesekkan tubuh pada jaring, produksi lendir berlebih, dan ditemukan parasit lintah laut (Zeylanicobdella arugamensis) setelah suhu perairan naik dan jaring kotor tersumbat biofouling. Tindakan penanggulangan terpadu yang paling tepat adalah ....',
+        options: [
+          'Membiarkan jaring tetap kotor agar parasit memiliki tempat berlindung selain tubuh ikan',
+          'Melakukan perendaman (freshwater bath) ikan dalam air tawar teraerasi selama 5–10 menit, mengganti jaring kotor, dan mengurangi kepadatan tebar',
+          'Menyemprotkan pestisida pertanian langsung ke perairan laut di sekitar KJA',
+          'Meningkatkan pemberian pakan rucah mentah yang tidak dicuci ke dalam keramba',
+          'Menurunkan keramba ke dasar laut yang gelap selama 3 hari'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Perubahan tekanan osmotik melalui perendaman air tawar (freshwater bath) teraerasi efektif melepaskan ektoparasit lintah laut/monogenea dari tubuh ikan laut, dikombinasikan dengan penggantian jaring biofouling agar sirkulasi air lancar dan siklus hidup parasit terputus.'
+      },
+      {
+        id: 'Q22', type: 'PG', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 4',
+        indicator: 'Menentukan langkah penanggulangan penyakit Motile Aeromonad Septicemia (MAS) pada ikan air tawar.',
+        text: 'Pada kolam ikan lele dengan kadar bahan organik tinggi dan DO pagi hari 1,8 mg/L, muncul gejala bercak merah (hemoragi) pada pangkal sirip, perut kembung, dan borok pada kulit akibat infeksi Aeromonas hydrophila. Langkah penanganan yang tepat sesuai prinsip kesehatan ikan adalah ....',
+        options: [
+          'Memperbaiki kualitas air (penyiponan, pergantian air, peningkatan aerasi), memisahkan ikan sakit parah, dan memberikan pakan berimbuhan imunostimulan/probiotik',
+          'Menjual seluruh ikan yang sedang sakit parah ke kolam pembudidaya lain',
+          'Meningkatkan padat tebar ikan baru agar ikan yang sakit terdorong bergerak aktif',
+          'Mematikan aerator agar bakteri Aeromonas tidak menyebar mengikuti arus air',
+          'Menambahkan limbah organik dapur ke kolam untuk menumbuhkan bakteri alami'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Aeromonas hydrophila adalah bakteri oportunistik yang menyerang saat ikan stres akibat kualitas air buruk. Pemulihan kualitas air (DO dan kebersihan dasar), karantina/pemusnahan ikan sakit berat, serta peningkatan imunitas melalui pakan adalah strategi penanggulangan yang bertanggung jawab.'
+      },
+
+      // ==================== PG LEVEL 3 (8 SOAL: NO 23 - 30) ====================
+      {
+        id: 'Q23', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 1',
+        indicator: 'Menganalisis kesalahan prosedur pengambilan sampel dan dampaknya terhadap akurasi evaluasi kualitas air.',
+        text: 'Perhatikan kasus berikut: Seorang teknisi lapangan mengambil sampel air dari kolam pembesaran ikan nila sistem intensif pada pukul 14.30 WIT. Ia mengambil air permukaan dekat outlet menggunakan botol plastik bening, mengisinya setengah volume botol, lalu meletakkannya di jok motor tanpa pendingin selama 1,5 jam menuju laboratorium. Sesampainya di lab, tercatat nilai DO 9,8 mg/L dan pH 9,1, sedangkan malam harinya terjadi kematian massal ikan di kolam. Analisis paling tepat terhadap ketidaksesuaian data lab dan kejadian di kolam adalah ....',
+        options: [
+          'Data lab menunjukkan air kolam sangat sehat sehingga kematian ikan pasti disebabkan oleh keracunan pakan pabrik',
+          'Sampel siang hari hanya merepresentasikan puncak fotosintesis dan terkontaminasi difusi udara/fotosintesis lanjutan di botol bening, sehingga gagal mendeteksi krisis hipoksia (deplesi DO) akibat respirasi plankton pada dini hari',
+          'Botol plastik bening menyerap seluruh gas amonia sehingga pH air naik menjadi 9,1 secara palsu',
+          'Pengambilan sampel dekat outlet selalu menghasilkan nilai DO yang lebih rendah dibandingkan kondisi sebenarnya',
+          'Kematian massal terjadi karena nilai DO 9,8 mg/L melebihi batas atas toleransi ikan nila'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Pengambilan sampel pada siang hari (14.30) menangkap puncak produksi O₂ oleh fotosintesis, diperparah botol setengah penuh (difusi udara) dan botol bening tanpa pendingin (fotosintesis berlanjut). Akibatnya kondisi kritis penurunan DO drastis pada dini hari (02.00–05.00) akibat respirasi plankton tidak terdeteksi.'
+      },
+      {
+        id: 'Q24', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 2',
+        indicator: 'Menganalisis tabel data kualitas air lintas komoditas dan menentukan kelayakan budidaya.',
+        text: 'Perhatikan tabel hasil pengukuran kualitas air dari 3 lokasi budidaya berbeda berikut:<br/><table><thead><tr><th>Parameter</th><th>Lokasi X (Tambak Payau)</th><th>Lokasi Y (Kolam Tawar)</th><th>Lokasi Z (Teluk Laut)</th></tr></thead><tbody><tr><td>Suhu (°C)</td><td>29,0</td><td>28,5</td><td>29,2</td></tr><tr><td>Salinitas (ppt)</td><td>20</td><td>1</td><td>33</td></tr><tr><td>pH</td><td>8,0</td><td>6,2</td><td>8,1</td></tr><tr><td>DO (mg/L)</td><td>5,2</td><td>2,4</td><td>6,3</td></tr><tr><td>NH₃ (mg/L)</td><td>0,02</td><td>0,14</td><td>0,01</td></tr><tr><td>Alkalinitas (mg/L)</td><td>125</td><td>28</td><td>135</td></tr></tbody></table>Berdasarkan analisis data pada tabel di atas, keputusan teknis yang paling tepat adalah ....',
+        options: [
+          'Lokasi Y sangat layak langsung ditebari benih ikan nila tanpa perlakuan karena suhu dan salinitasnya sesuai',
+          'Lokasi X layak untuk pembesaran udang vaname, Lokasi Z layak untuk KJA ikan kerapu, sedangkan Lokasi Y tidak layak tanpa perbaikan karena mengalami hipoksia, pH asam, alkalinitas rendah, dan toksisitas NH₃',
+          'Lokasi X tidak layak untuk udang vaname karena salinitas 20 ppt dan alkalinitas 125 mg/L terlalu rendah',
+          'Lokasi Z hanya layak untuk ikan lele karena kadar DO 6,3 mg/L terlalu tinggi bagi ikan laut',
+          'Ketiga lokasi memiliki kelayakan yang sama untuk seluruh jenis komoditas perikanan'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Lokasi X memenuhi baku mutu udang vaname (salinitas 15–25 ppt, pH 7,5–8,5, DO > 4 mg/L, alkalinitas > 100 mg/L, NH₃ < 0,05 mg/L). Lokasi Z memenuhi baku mutu KJA laut. Lokasi Y memiliki DO kritis (2,4 mg/L), pH rendah (6,2), alkalinitas rendah (28 mg/L), dan NH₃ tinggi (0,14 mg/L) sehingga wajib diperbaiki sebelum penebaran.'
+      },
+      {
+        id: 'Q25', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 2',
+        indicator: 'Mengevaluasi dinamika alkalinitas, pH, dan proses molting pada tambak udang vaname.',
+        text: 'Pada tambak udang vaname umur 60 hari dengan salinitas 25 ppt, ditemukan banyak udang mengalami gagal ganti kulit (incomplete molting) dengan cangkang lembek (soft shell). Data kualitas air menunjukkan: DO 5,5 mg/L, Suhu 29°C, pH pagi 7,2 dan pH sore 8,9, serta Alkalinitas total 55 mg/L CaCO₃. Akar masalah dan evaluasi parameter yang paling tepat adalah ....',
+        options: [
+          'Suhu 29°C menyebabkan kalsium menguap dari air tambak sehingga cangkang udang melunak',
+          'Alkalinitas total rendah (< 80 mg/L) menyebabkan rendahnya ketersediaan ion karbonat/bikarbonat untuk kalsifikasi karapas sekaligus memicu fluktuasi pH ekstrem harian yang membuat udang stres saat molting',
+          'Kadar DO 5,5 mg/L memicu udang melakukan molting terlalu cepat sebelum waktunya',
+          'Salinitas 25 ppt menghambat penyerapan oksigen oleh insang udang pasca-molting',
+          'pH pagi 7,2 menandakan kelebihan mineral kalsium dan magnesium di dasar tambak'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Udang vaname membutuhkan alkalinitas optimal 100–150 mg/L CaCO₃ sebagai penyangga pH dan sumber mineral karbonat untuk pengerasan karapas baru setelah molting. Alkalinitas rendah (55 mg/L) menyebabkan fluktuasi pH tajam (7,2 ke 8,9) dan soft shell.'
+      },
+      {
+        id: 'Q26', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 3',
+        indicator: 'Merumuskan strategi pengelolaan terpadu berdasarkan tren data harian kolam ikan nila intensif.',
+        text: 'Data pemantauan 4 hari berturut-turut pada kolam pembesaran ikan nila padat tebar tinggi menunjukkan tren berikut:<br/>• Hari 1: DO pagi 4,8 mg/L | TAN 0,4 mg/L | Nitrit 0,05 mg/L<br/>• Hari 2: DO pagi 3,9 mg/L | TAN 0,9 mg/L | Nitrit 0,15 mg/L<br/>• Hari 3: DO pagi 3,1 mg/L | TAN 1,6 mg/L | Nitrit 0,45 mg/L<br/>• Hari 4: DO pagi 2,5 mg/L | TAN 2,3 mg/L | Nitrit 0,85 mg/L<br/>Analisis penyebab utama dan strategi pengelolaan prioritas pada Hari ke-4 adalah ....',
+        options: [
+          'Terjadi kegagalan proses nitrifikasi akibat akumulasi limbah pakan dan penurunan DO; segera lakukan penyiponan dasar, pergantian air 30%, kurangi pakan 50%, dan tingkatkan aerasi penuh',
+          'Bakteri nitrifikasi bekerja terlalu cepat sehingga mengubah nitrat menjadi amonia; segera tambahkan pupuk urea ke kolam',
+          'Ikan nila kekurangan protein pakan sehingga mengekskresikan nitrit; segera naikkan dosis pakan menjadi 150%',
+          'Kadar nitrit 0,85 mg/L bersifat menguntungkan bagi pengikatan oksigen darah ikan; pertahankan kondisi kolam',
+          'Penurunan DO disebabkan oleh kelebihan mineral kapur; segera tambahkan asam sulfat ke kolam'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Akumulasi bahan organik meningkatkan konsumsi oksigen (DO turun) dan menghasilkan TAN tinggi. Karena DO menurun (< 3 mg/L), bakteri Nitrobacter terhambat mengoksidasi nitrit (NO₂⁻) menjadi nitrat sehingga nitrit menumpuk (0,85 mg/L, toksik memicu methemoglobinemia). Solusinya adalah mengurangi beban organik (kurangi pakan, sipon, ganti air) dan meningkatkan aerasi.'
+      },
+      {
+        id: 'Q27', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 3',
+        indicator: 'Menganalisis kegagalan fungsi biofilter pada sistem resirkulasi akuakultur (RAS).',
+        text: 'Pada unit pembenihan ikan kerapu sistem resirkulasi (RAS) yang menggunakan biofilter biologis, teknisi secara tidak sengaja menggunakan air berklorin tinggi untuk mencuci media biofilter karena terlihat kotor oleh lapisan lendir kecokelatan (biofilm). Dua hari kemudian, kadar amonia dan nitrit melonjak drastis hingga membahayakan larva. Analisis ilmiah atas kejadian tersebut adalah ....',
+        options: [
+          'Klorin bereaksi dengan pakan larva membentuk gas amonia secara langsung tanpa melalui proses biologis',
+          'Lapisan lendir kecokelatan pada media biofilter adalah koloni bakteri nitrifikasi (Nitrosomonas dan Nitrobacter) yang mati teroksidasi klorin sehingga siklus nitrifikasi terhenti total',
+          'Pencucian media biofilter menyebabkan suhu air turun sehingga larva berhenti bernapas',
+          'Biofilter hanya berfungsi menyaring kotoran kasar sehingga tidak berkaitan dengan kadar amonia',
+          'Klorin meningkatkan populasi fitoplankton yang menghasilkan nitrit pada malam hari'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Biofilm kecokelatan pada media biofilter berisi bakteri autotrof nitrifikasi. Pencucian dengan klorin membunuh koloni bakteri tersebut sehingga proses oksidasi NH₃ → NO₂⁻ → NO₃⁻ terhenti mendadak.'
+      },
+      {
+        id: 'Q28', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 4',
+        indicator: 'Menganalisis hubungan krisis lingkungan dengan ledakan penyakit Vibriosis pada udang vaname.',
+        text: 'Pada tambak udang vaname umur 55 hari, terjadi penumpukan lumpur hitam berbau busuk (H₂S) di dasar tambak, pH turun menjadi 7,1, dan suhu harian berfluktuasi 5°C akibat cuaca pancaroba. Beberapa hari kemudian, udang mengalami gejala hepatopankreas pucat/mengecil, usus kosong, dan tubuh menyala redup pada malam hari (luminescent vibriosis) akibat Vibrio harveyi. Hubungan kausal dan strategi penanggulangan komprehensifnya adalah ....',
+        options: [
+          'Krisis kualitas air dasar (H₂S dan fluktuasi suhu) menekan imunitas udang sekaligus memicu dominasi bakteri Vibrio patogen; tanggulangi dengan penyiponan lumpur dasar, aplikasi probiotik kompetitor (Bacillus sp.), manajemen pakan ketat, dan peningkatan aerasi',
+          'Cahaya dari tubuh udang membantu penerangan dasar tambak; biarkan kondisi berlangsung hingga masa panen tiba',
+          'Penyakit disebabkan oleh kekurangan garam; tambahkan garam dapur hingga salinitas mencapai 45 ppt',
+          'Berikan antibiotik berdosis tinggi secara terus-menerus hingga panen tanpa membersihkan lumpur dasar tambak',
+          'Matikan seluruh kincir air agar gas H₂S tetap terperangkap di dasar lumpur dan tidak naik ke permukaan'
+        ],
+        answer: 0, points: 2,
+        explanation: 'Gas H₂S dari lumpur anaerob merusak insang dan menekan sistem imun udang, sementara kondisi kaya bahan organik mendukung ledakan Vibrio harveyi. Penanggulangan harus memutus akar lingkungan (sipon lumpur, aerasi, probiotik kompetitif, pengurangan pakan) tanpa menggunakan antibiotik terlarang.'
+      },
+      {
+        id: 'Q29', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 4',
+        indicator: 'Mengevaluasi mekanisme kematian ikan akibat perubahan suhu mendadak (thermal shock) dan infeksi sekunder.',
+        text: 'Pada budidaya ikan bandeng di tambak dangkal (kedalaman air 50 cm), suhu air pada pukul 13.30 WIT mencapai 34,5°C lalu turun drastis menjadi 25,5°C pada pukul 16.00 WIT akibat hujan angin. Dua hari pascakejadian, banyak ikan bandeng mengalami kerusakan selaput lendir, sirip geripis, dan terserang jamur Saprolegnia sp. Urutan mekanisme patogenesis yang paling tepat menjelaskan fenomena ini adalah ....',
+        options: [
+          'Saprolegnia sp. hidup di air hujan dan langsung melubangi sisik ikan sehat dalam waktu 10 menit',
+          'Kedalaman air dangkal gagal meredam fluktuasi suhu ekstrem sehingga ikan mengalami thermal shock, terjadi pengelupasan mukus pelindung epidermis, dan spora jamur oportunistik mengkolonisasi jaringan luka',
+          'Suhu 34,5°C meningkatkan kadar oksigen terlarut hingga meracuni jaringan insang dan sirip ikan bandeng',
+          'Hujan angin mengubah air payau menjadi air laut murni sehingga ikan bandeng mengalami dehidrasi osmotik',
+          'Jamur Saprolegnia sp. hanya dapat tumbuh pada suhu air di atas 34°C dengan salinitas tinggi'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Tambak yang terlalu dangkal memiliki kapasitas panas kecil sehingga rentan mengalami perubahan suhu ekstrem (9°C dalam 2,5 jam). Thermal shock merusak lapisan mukus pelindung kulit ikan, membuka pintu masuk bagi patogen oportunistik sekunder seperti Saprolegnia sp.'
+      },
+      {
+        id: 'Q30', type: 'PG', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 4',
+        indicator: 'Merumuskan keputusan pengelolaan kesehatan ikan berbasis segitiga epidemiologi (Inang - Patogen - Lingkungan).',
+        text: 'Dalam konsep segitiga epidemiologi (Host/Inang – Pathogen/Patogen – Environment/Lingkungan) pada budidaya perairan, keberadaan bakteri patogen oportunistik seperti Aeromonas atau Vibrio hampir selalu ditemukan dalam jumlah kecil di perairan alami, namun wabah penyakit tidak selalu terjadi. Strategi pengendalian jangka panjang yang paling efektif dan berkelanjutan bagi pembudidaya SMK adalah ....',
+        options: [
+          'Melakukan sterilisasi perairan menggunakan bahan kimia keras setiap minggu selama siklus budidaya berlangsung',
+          'Menjaga keseimbangan kualitas air sesuai baku mutu komoditas untuk mencegah stres lingkungan sekaligus memperkuat ketahanan inang melalui nutrisi seimbang dan probiotik',
+          'Mengurangi frekuensi pemantauan kualitas air dan fokus membeli obat-obatan kimia saat ikan mulai mati',
+          'Menebar benih dari berbagai sumber tanpa proses karantina dan aklimatisasi untuk mempercepat produksi',
+          'Memberikan pakan berlebih (ad libitum tanpa kontrol) agar ikan cepat besar sebelum terserang penyakit'
+        ],
+        answer: 1, points: 2,
+        explanation: 'Wabah penyakit muncul ketika keseimbangan segitiga epidemiologi terganggu (lingkungan memburuk → inang stres/imun turun → patogen mendominasi). Menjaga stabilitas kualitas air (lingkungan) dan imunitas ikan (inang) melalui biosekuriti, nutrisi, dan probiotik merupakan solusi paling berkelanjutan.'
+      },
+
+      // ==================== ESSAY (5 SOAL: NO 31 - 35) ====================
+      {
+        id: 'Q31', type: 'ESSAY', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 1',
+        indicator: 'Menjelaskan perbedaan teknik pengambilan sampel kualitas air pada perairan laut, payau, dan tawar.',
+        text: 'Jelaskan secara sistematis perbedaan pertimbangan teknis pengambilan sampel kualitas air pada <strong>perairan laut (KJA)</strong>, <strong>perairan payau (tambak)</strong>, dan <strong>perairan tawar (kolam)</strong> ditinjau dari penentuan titik sampling, kedalaman pengambilan, dan waktu pengambilan sampel!',
+        rubric: 'Skor 8 (Lengkap & Tepat): Menjelaskan ketiga jenis perairan secara sistematis mencakup titik sampling (KJA: dalam/luar keramba & arah arus; Tambak: inlet, tengah, outlet; Kolam: inlet, tengah, outlet), kedalaman (Laut: permukaan & kedalaman jaring menggunakan water sampler; Payau/Tawar: 20–30 cm di bawah permukaan untuk menghindari lapisan hujan/minyak), dan waktu (pagi dini hari untuk DO minimum & sore hari untuk puncak fotosintesis). Skor 5-7: Menjelaskan 2-3 perairan namun kurang rinci pada salah satu aspek. Skor 1-4: Jawaban umum/kurang sistematis.',
+        points: 8
+      },
+      {
+        id: 'Q32', type: 'ESSAY', level: 'Level 1 (Pengetahuan/Pemahaman)', tp: 'TP 2',
+        indicator: 'Menjelaskan parameter kualitas air fisika, kimia, dan biologi serta standar baku mutunya untuk budidaya.',
+        text: 'Sebutkan masing-masing <strong>2 parameter kualitas air</strong> dari kelompok <strong>fisika, kimia, dan biologi</strong> beserta standar baku mutu optimalnya untuk kegiatan pembesaran <strong>udang vaname di tambak air payau</strong>!',
+        rubric: 'Skor 8 (Lengkap & Tepat): Menyebutkan 2 fisika (misal: Suhu 28–31°C, Kecerahan 30–40 cm), 2 kimia (misal: Salinitas 15–25 ppt, pH 7,5–8,5, DO > 4 mg/L, NH₃ < 0,05 mg/L, Alkalinitas 100–150 mg/L), dan 2 biologi (misal: Kelimpahan plankton seimbang/dominasi Chlorophyta & Diatom 10⁴–10⁵ sel/mL, Total Vibrio Count/TVC < 10³ CFU/mL) beserta angka baku mutu spesifik udang vaname. Skor 5-7: Parameter benar namun sebagian angka baku mutu kurang tepat. Skor 1-4: Hanya menyebutkan nama parameter tanpa baku mutu.',
+        points: 8
+      },
+      {
+        id: 'Q33', type: 'ESSAY', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 3',
+        indicator: 'Menyusun langkah pengelolaan kualitas air pada kolam budidaya perairan untuk menjaga kestabilan ekosistem.',
+        text: 'Pada sebuah kolam pembesaran ikan nila sistem semi-intensif, ditemukan kondisi air berwarna hijau kecokelatan pekat, muncul busa halus di permukaan yang tidak mudah pecah, tercium bau amis menyengat, dan ikan sering berenang mendekati pipa pemasukan air (inlet) pada pukul 05.30 pagi. Rumuskan <strong>4 langkah teknis pengelolaan kualitas air</strong> yang harus segera Anda lakukan untuk menstabilkan kembali ekosistem kolam tersebut!',
+        rubric: 'Skor 8 (Lengkap & Tepat): Merumuskan 4 langkah operasional tepat: (1) Menghentikan/mengurangi pemberian pakan sementara (puasa 1–2 hari) untuk menekan beban limbah organik; (2) Menyalakan aerator/kincir atau menambah aliran air baru teraerasi di inlet untuk mengatasi hipoksia pagi hari; (3) Melakukan penyiponan dasar dan pergantian air (water exchange) 20–30% secara bertahap untuk mengencerkan plankton berlebih dan bahan organik; (4) Aplikasi probiotik pengurai bahan organik (Bacillus sp.) dan kapur dolomit bila pH/alkalinitas turun. Skor 5-7: Menyebutkan 3 langkah tepat. Skor 1-4: Menyebutkan 1-2 langkah.',
+        points: 8
+      },
+      {
+        id: 'Q34', type: 'ESSAY', level: 'Level 2 (Penerapan/Aplikasi)', tp: 'TP 4',
+        indicator: 'Menganalisis hubungan krisis kualitas air dengan timbulnya penyakit ikan dan merumuskan tindakan pencegahan.',
+        text: 'Jelaskan bagaimana kondisi <strong>kadar amonia (NH₃) yang tinggi</strong> dan <strong>fluktuasi suhu harian yang tajam</strong> di kolam budidaya dapat memicu munculnya serangan penyakit bakterial pada ikan, serta jelaskan <strong>3 strategi pencegahan</strong> yang dapat diterapkan pembudidaya!',
+        rubric: 'Skor 8 (Lengkap & Tepat): Menjelaskan mekanisme: NH₃ tinggi merusak epitel/lamela insang sehingga mengganggu pertukaran gas dan memicu stres, sementara fluktuasi suhu tajam menguras energi osmoregulasi/metabolisme dan menurunkan sistem imun (imunosupresi), sehingga bakteri oportunistik (Aeromonas/Vibrio) mudah menginfeksi. Strategi pencegahan (3 poin): manajemen pakan tepat dosis agar tidak bersisa, penyiponan & probiotik untuk mengurai limbah nitrogen, menjaga kedalaman air ideal (≥ 100–120 cm) serta sirkulasi/aerasi untuk meredam fluktuasi suhu. Skor 5-7: Penjelasan hubungan cukup jelas dengan 2 strategi. Skor 1-4: Penjelasan singkat.',
+        points: 8
+      },
+      {
+        id: 'Q35', type: 'ESSAY', level: 'Level 3 (Penalaran/HOTS)', tp: 'TP 4',
+        indicator: 'Mengevaluasi studi kasus krisis kualitas air dan ledakan penyakit serta merumuskan rencana penanggulangan terpadu.',
+        text: '<strong>Studi Kasus:</strong> Tambak pembesaran udang vaname (padat tebar 100 ekor/m², umur pemeliharaan 50 hari) mengalami kematian bertahap 150–300 ekor per hari setelah 3 hari berturut-turut hujan deras disertai mendung. Data kualitas air terbaru menunjukkan: Salinitas turun dari 23 ppt menjadi 13 ppt, pH pagi 6,9, DO pagi 2,8 mg/L, Alkalinitas 60 mg/L, dan dasar tambak berlumpur hitam. Pemeriksaan klinis menunjukkan udang lemah di pematang, karapas lembek, insang kecokelatan, dan bercak nekrosis pada ekor (tail rot).<br/>Lakukan <strong>evaluasi komprehensif</strong> terhadap keterkaitan antara krisis parameter kualitas air dengan gejala penyakit tersebut, lalu susun <strong>rencana tindakan penanggulangan darurat (jangka pendek 1–3 hari) dan pemulihan (jangka menengah)</strong> secara terukur!',
+        rubric: 'Skor 8 (Analisis HOTS Komprehensif): (1) Evaluasi keterkaitan: Hujan deras menurunkan salinitas (stres osmoregulasi), pH asam, dan alkalinitas rendah (60 mg/L → gagal pengerasan karapas/lembek); mendung menghentikan fotosintesis sehingga DO turun (2,8 mg/L) dan lumpur dasar anaerob melepas H₂S yang merusak insang (insang kecokelatan); kondisi stres berat memicu infeksi sekunder bakteri Vibrio/kitinolitik (tail rot/nekrosis). (2) Penanggulangan darurat (1–3 hari): Buang lapisan air tawar permukaan, nyalakan semua kincir air 24 jam, aplikasi kapur dolomit/CaCO₃ bertahap untuk menaikkan pH & alkalinitas (>100 mg/L), kurangi pakan 50–70% + tambahkan vitamin C/imunostimulan pada pakan, dan angkat udang mati/lemah (biosekuriti). (3) Pemulihan jangka menengah: Penyiponan lumpur dasar secara rutin, aplikasi probiotik (Bacillus & nitrifikasi), serta stabilisasi salinitas dan kepadatan plankton. Skor 5-7: Evaluasi tepat namun rencana tindakan kurang terstruktur antara darurat dan menengah. Skor 1-4: Analisis parsial.',
+        points: 8
+      }
+    ];
+
+    /* ========================================================================
+       2. STATE MANAJEMEN & PENYIMPANAN LOKAL (LOCALSTORAGE)
+       ======================================================================== */
+    let appState = {
+      settings: { ...DEFAULT_SETTINGS },
+      questions: JSON.parse(JSON.stringify(INITIAL_QUESTIONS)),
+      registeredStudents: [
+        { name: 'Ahmad Fauzan Latuconsina', nis: '24251001', className: 'XI. ABPAL', participantNo: 'SAS-26-001' },
+        { name: 'Siti Nurhaliza Tehuayo', nis: '24251002', className: 'XI. ABPAL', participantNo: 'SAS-26-002' },
+        { name: 'Rizky Pratama Rumalutur', nis: '24251003', className: 'XI. ABPAL', participantNo: 'SAS-26-003' }
+      ],
+      submissions: []
+    };
+
+    // State Sesi Berjalan (Tidak disimpan permanen sebagai login admin)
+    let staffRole = null; // 'teacher' | 'admin' | null
+    let activeExamSession = null; // Menyimpan sesi peserta yang sedang mengerjakan
+    let currentQuestionIndex = 0;
+    let timerInterval = null;
+    let isScreenLockedByViolation = false;
+    let alarmAudioCtx = null;
+    let alarmBeepInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.settings = { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) };
+          if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            appState.questions = parsed.questions;
+          }
+          if (Array.isArray(parsed.registeredStudents)) {
+            appState.registeredStudents = parsed.registeredStudents;
+          }
+          if (Array.isArray(parsed.submissions)) {
+            appState.submissions = parsed.submissions;
+          }
+        } else {
+          saveState();
+        }
+      } catch (err) {
+        console.error('Gagal memuat LocalStorage:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showCustomModal('Peringatan Penyimpanan', '<p>Gagal menyimpan data ke penyimpanan browser. Pastikan ruang penyimpanan perangkat mencukupi.</p>');
+      }
+    }
+
+    /* ========================================================================
+       3. NAVIGASI HALAMAN & SINKRONISASI IDENTITAS UI
+       ======================================================================== */
+    function navigate(viewId) {
+      // Cegah peserta berpindah menu secara tidak sengaja saat ujian sedang aktif
+      if (activeExamSession && !activeExamSession.locked && viewId !== 'view-ujian') {
+        showCustomModal(
+          '⚠️ Ujian Sedang Berlangsung',
+          '<p>Anda sedang dalam sesi ujian aktif. Selesaikan dan kunci jawaban ujian terlebih dahulu sebelum membuka menu lain.</p>',
+          `<button class="btn btn-primary" onclick="closeModal()">Kembali ke Soal</button>`
+        );
+        return;
+      }
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === viewId);
+      });
+
+      const targetSec = document.getElementById(viewId);
+      if (targetSec) targetSec.classList.add('active');
+
+      // Render ulang data dinamis sesuai halaman
+      if (viewId === 'view-beranda') syncIdentityUI();
+      if (viewId === 'view-ujian') prepareExamEntry();
+      if (viewId === 'view-hasil') renderHasilTable();
+      if (viewId === 'view-sertifikat') populateCertificateDropdown();
+      if (viewId === 'view-dashboard') renderTeacherDashboard();
+      if (viewId === 'view-admin') renderAdminPanel();
+    }
+
+    function syncIdentityUI() {
+      const s = appState.settings;
+      document.getElementById('hdr-app-name').textContent = s.appName;
+      document.getElementById('hdr-school-sub').textContent = `${s.school} • Mapel: ${s.subject} (Kelas ${s.classPhase})`;
+      document.getElementById('hero-title').textContent = s.appName;
+      document.getElementById('hero-school').textContent = s.school;
+      document.getElementById('meta-school').textContent = s.school;
+      document.getElementById('meta-subject').textContent = s.subject;
+      document.getElementById('meta-class').textContent = s.classPhase;
+      document.getElementById('meta-sem').textContent = s.semYear;
+      document.getElementById('meta-exam-date').textContent = s.examDate || '01 Desember 2026';
+      document.getElementById('meta-teacher').textContent = s.teacher;
+
+      const pgCount = appState.questions.filter(q => q.type === 'PG').length;
+      const esCount = appState.questions.filter(q => q.type === 'ESSAY').length;
+      document.getElementById('meta-duration').textContent = `${appState.questions.length} Soal (${pgCount} PG + ${esCount} Essay) • ${s.durationMinutes} Menit`;
+
+      const statusBadge = document.getElementById('hero-status-badge');
+      if (s.isExamActive) {
+        statusBadge.textContent = 'STATUS UJIAN: AKTIF & SIAP DIKERJAKAN';
+        statusBadge.style.background = 'rgba(22, 163, 74, 0.85)';
+      } else {
+        statusBadge.textContent = 'STATUS UJIAN: DINONAKTIFKAN OLEH GURU';
+        statusBadge.style.background = 'rgba(220, 38, 38, 0.85)';
+      }
+    }
+
+    /* ========================================================================
+       4. PELAKSANAAN UJIAN PESERTA (KONFIRMASI, TIMER, AUTO-SAVE, ANTI-TAB)
+       ======================================================================== */
+    function prepareExamEntry() {
+      const closedBanner = document.getElementById('exam-closed-banner');
+      const startBtn = document.getElementById('btn-pre-start');
+      if (!appState.settings.isExamActive) {
+        closedBanner.style.display = 'block';
+        startBtn.disabled = true;
+      } else {
+        closedBanner.style.display = 'none';
+        startBtn.disabled = false;
+      }
+    }
+
+    function handleIdentitySubmit(e) {
+      e.preventDefault();
+      if (!appState.settings.isExamActive) {
+        showCustomModal('Akses Ditutup', '<p>Ujian saat ini dinonaktifkan oleh Guru Mata Pelajaran.</p>');
+        return;
+      }
+
+      const name = document.getElementById('inp-stu-name').value.trim();
+      const nis = document.getElementById('inp-stu-nis').value.trim();
+      const className = document.getElementById('inp-stu-class').value.trim();
+      const participantNo = document.getElementById('inp-stu-number').value.trim();
+
+      if (!name || !nis || !className || !participantNo) return;
+
+      // Cek apakah peserta dengan NIS yang sama sudah mengunci ujian sebelumnya (Cegah pengiriman berulang)
+      const existingSub = appState.submissions.find(sub => sub.nis.toLowerCase() === nis.toLowerCase());
+      if (existingSub && existingSub.locked) {
+        showCustomModal(
+          '⚠️ Ujian Sudah Diselesaikan',
+          `<p>Peserta atas nama <strong>${escapeHTML(existingSub.name)}</strong> (NIS/NISN: <strong>${escapeHTML(existingSub.nis)}</strong>) telah menyelesaikan dan mengunci jawaban ujian pada <strong>${existingSub.submittedAt}</strong>.</p>
+           <p style="margin-top:0.5rem;">Sistem mencegah pengerjaan atau pengiriman jawaban berulang. Silakan cek nilai Anda pada menu <strong>HASIL PESERTA</strong> atau <strong>SERTIFIKAT</strong>.</p>`,
+          `<button class="btn btn-primary" onclick="closeModal(); navigate('view-hasil');">Lihat Hasil Ujian</button>`
+        );
+        return;
+      }
+
+      // Halaman Konfirmasi Sebelum Ujian Dimulai
+      const totalQ = appState.questions.length;
+      const dur = appState.settings.durationMinutes;
+
+      showCustomModal(
+        '📋 Konfirmasi Sebelum Memulai Ujian',
+        `<div class="info-box" style="margin-top:0;">
+          <p><strong>Nama Peserta:</strong> ${escapeHTML(name)}</p>
+          <p><strong>NIS / NISN:</strong> ${escapeHTML(nis)}</p>
+          <p><strong>Kelas:</strong> ${escapeHTML(className)}</p>
+          <p><strong>Nomor Peserta:</strong> ${escapeHTML(participantNo)}</p>
+          <p><strong>Jumlah Soal:</strong> ${totalQ} Butir | <strong>Durasi:</strong> ${dur} Menit</p>
+        </div>
+        <p style="font-size:0.9rem; margin-top:0.75rem;">
+          <strong>Perhatian:</strong> Waktu hitung mundur akan segera berjalan setelah Anda menekan tombol <em>Mulai Kerjakan Sekarang</em>. Tetaplah berada pada halaman ujian ini hingga selesai.
+        </p>`,
+        `<button class="btn btn-outline" onclick="closeModal()">Periksa Identitas</button>
+         <button class="btn btn-success" onclick="startExamSession('${escapeAttr(name)}', '${escapeAttr(nis)}', '${escapeAttr(className)}', '${escapeAttr(participantNo)}')">▶ Mulai Kerjakan Sekarang</button>`
+      );
+    }
+
+    function startExamSession(name, nis, className, participantNo) {
+      closeModal();
+
+      // Daftarkan otomatis ke daftar peserta jika belum ada
+      if (!appState.registeredStudents.some(st => st.nis.toLowerCase() === nis.toLowerCase())) {
+        appState.registeredStudents.push({ name, nis, className, participantNo });
+      }
+
+      // Cek sesi draft yang tersimpan di LocalStorage (jika terputus sebelumnya)
+      const draftKey = `DRAFT_EXAM_${nis.toLowerCase()}`;
+      let savedDraft = null;
+      try {
+        const rawDraft = localStorage.getItem(draftKey);
+        if (rawDraft) savedDraft = JSON.parse(rawDraft);
+      } catch (e) {}
+
+      if (savedDraft && !savedDraft.locked && savedDraft.remainingSeconds > 0) {
+        activeExamSession = savedDraft;
+      } else {
+        activeExamSession = {
+          name,
+          nis,
+          className,
+          participantNo,
+          answers: {}, // { questionId: number (PG index) | string (Essay text) }
+          remainingSeconds: appState.settings.durationMinutes * 60,
+          violations: 0,
+          screenLocked: false,
+          locked: false,
+          startedAt: new Date().toLocaleString('id-ID')
+        };
+        persistDraft();
+      }
+
+      saveState();
+      currentQuestionIndex = 0;
+
+      document.getElementById('exam-login-box').style.display = 'none';
+      document.getElementById('exam-workspace').style.display = 'block';
+      document.getElementById('active-stu-info').textContent = `${name} (${nis}) • ${className}`;
+      updateViolationBadge();
+
+      renderNumberGrid();
+      renderCurrentQuestion();
+      startExamTimer();
+
+      if (activeExamSession.screenLocked) {
+        triggerViolationLockScreen(false);
+      }
+    }
+
+    function persistDraft() {
+      if (!activeExamSession) return;
+      try {
+        const draftKey = `DRAFT_EXAM_${activeExamSession.nis.toLowerCase()}`;
+        localStorage.setItem(draftKey, JSON.stringify(activeExamSession));
+      } catch (e) {}
+    }
+
+    function startExamTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const timerEl = document.getElementById('exam-timer');
+
+      const updateTimerDisplay = () => {
+        if (!activeExamSession) return;
+        const mins = Math.floor(activeExamSession.remainingSeconds / 60);
+        const secs = activeExamSession.remainingSeconds % 60;
+        timerEl.textContent = `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (activeExamSession.remainingSeconds <= 300) {
+          timerEl.classList.add('danger');
+        } else {
+          timerEl.classList.remove('danger');
+        }
+      };
+
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!activeExamSession || activeExamSession.locked) {
+          clearInterval(timerInterval);
+          return;
+        }
+        activeExamSession.remainingSeconds--;
+        persistDraft();
+        updateTimerDisplay();
+
+        if (activeExamSession.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finalizeAndLockExam(true);
+        }
+      }, 1000);
+    }
+
+    // Deteksi berpindah tab / meninggalkan halaman ujian (tanpa menghapus jawaban)
+    function startAlarmSound() {
+      try {
+        if (!alarmAudioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) alarmAudioCtx = new AudioCtx();
+        }
+        if (alarmAudioCtx && alarmAudioCtx.state === 'suspended') {
+          alarmAudioCtx.resume();
+        }
+        if (alarmBeepInterval) return;
+
+        const playBeep = () => {
+          if (!alarmAudioCtx || !isScreenLockedByViolation) return;
+          const osc = alarmAudioCtx.createOscillator();
+          const gain = alarmAudioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(880, alarmAudioCtx.currentTime);
+          osc.frequency.setValueAtTime(660, alarmAudioCtx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.25, alarmAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, alarmAudioCtx.currentTime + 0.36);
+          osc.connect(gain);
+          gain.connect(alarmAudioCtx.destination);
+          osc.start();
+          osc.stop(alarmAudioCtx.currentTime + 0.37);
+        };
+
+        playBeep();
+        alarmBeepInterval = setInterval(playBeep, 700);
+      } catch (e) {}
+    }
+
+    function stopAlarmSound() {
+      if (alarmBeepInterval) {
+        clearInterval(alarmBeepInterval);
+        alarmBeepInterval = null;
+      }
+    }
+
+    function triggerViolationLockScreen(incrementViolation = true) {
+      if (!activeExamSession || activeExamSession.locked) return;
+      if (incrementViolation && !isScreenLockedByViolation) {
+        activeExamSession.violations = (activeExamSession.violations || 0) + 1;
+      }
+      isScreenLockedByViolation = true;
+      activeExamSession.screenLocked = true;
+      persistDraft();
+      updateViolationBadge();
+
+      document.getElementById('lock-stu-name').textContent = `${activeExamSession.name} (${activeExamSession.nis})`;
+      document.getElementById('lock-violation-count').textContent = activeExamSession.violations;
+      document.getElementById('inp-unlock-pin').value = '';
+      document.getElementById('lock-pin-error').style.display = 'none';
+      document.getElementById('violation-lock-overlay').classList.add('active');
+      startAlarmSound();
+    }
+
+    function unlockExamWithPin(e) {
+      e.preventDefault();
+      const enteredPin = document.getElementById('inp-unlock-pin').value.trim();
+      const validPin = String(appState.settings.unlockPin || '2026').trim();
+
+      if (enteredPin === validPin) {
+        isScreenLockedByViolation = false;
+        if (activeExamSession) {
+          activeExamSession.screenLocked = false;
+          persistDraft();
+        }
+        stopAlarmSound();
+        document.getElementById('violation-lock-overlay').classList.remove('active');
+        document.getElementById('lock-pin-error').style.display = 'none';
+      } else {
+        document.getElementById('lock-pin-error').style.display = 'block';
+        document.getElementById('inp-unlock-pin').value = '';
+        document.getElementById('inp-unlock-pin').focus();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && activeExamSession && !activeExamSession.locked) {
+        triggerViolationLockScreen(true);
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (activeExamSession && !activeExamSession.locked) {
+        triggerViolationLockScreen(true);
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      if (activeExamSession && !activeExamSession.locked && isScreenLockedByViolation) {
+        startAlarmSound();
+      }
+    });
+
+    function updateViolationBadge() {
+      if (!activeExamSession) return;
+      const badge = document.getElementById('violation-badge');
+      badge.textContent = `Pelanggaran Pindah Tab: ${activeExamSession.violations}x`;
+      badge.className = activeExamSession.violations > 0 ? 'badge badge-danger' : 'badge badge-warning';
+    }
+
+    function renderNumberGrid() {
+      const pgGrid = document.getElementById('nav-grid-pg');
+      const esGrid = document.getElementById('nav-grid-essay');
+      pgGrid.innerHTML = '';
+      esGrid.innerHTML = '';
+
+      let answeredCount = 0;
+
+      appState.questions.forEach((q, idx) => {
+        const ans = activeExamSession.answers[q.id];
+        const isAnswered = q.type === 'PG'
+          ? (ans !== undefined && ans !== null)
+          : (typeof ans === 'string' && ans.trim().length > 0);
+
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `num-btn ${isAnswered ? 'answered' : ''} ${idx === currentQuestionIndex ? 'active' : ''}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentQuestionIndex = idx;
+          renderCurrentQuestion();
+          renderNumberGrid();
+        };
+
+        if (q.type === 'PG') {
+          pgGrid.appendChild(btn);
+        } else {
+          esGrid.appendChild(btn);
+        }
+      });
+
+      document.getElementById('count-answered').textContent = answeredCount;
+      document.getElementById('count-unanswered').textContent = appState.questions.length - answeredCount;
+    }
+
+    function renderCurrentQuestion() {
+      const q = appState.questions[currentQuestionIndex];
+      if (!q) return;
+
+      document.getElementById('q-number-badge').textContent = `SOAL NO. ${currentQuestionIndex + 1} DARI ${appState.questions.length}`;
+      document.getElementById('q-type-badge').textContent = q.type === 'PG' ? 'PILIHAN GANDA' : 'ESSAY / URAIAN';
+      document.getElementById('q-stimulus-container').innerHTML = q.text;
+
+      const pgContainer = document.getElementById('q-pg-container');
+      const esContainer = document.getElementById('q-essay-container');
+
+      if (q.type === 'PG') {
+        pgContainer.style.display = 'flex';
+        esContainer.style.display = 'none';
+        pgContainer.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        const currentAns = activeExamSession.answers[q.id];
+
+        q.options.forEach((optText, optIdx) => {
+          const item = document.createElement('div');
+          item.className = `option-item ${currentAns === optIdx ? 'selected' : ''}`;
+          item.onclick = () => selectPGOption(q.id, optIdx);
+          item.innerHTML = `
+            <div class="option-letter">${letters[optIdx]}</div>
+            <div style="flex:1; padding-top:2px;">${optText}</div>
+          `;
+          pgContainer.appendChild(item);
+        });
+      } else {
+        pgContainer.style.display = 'none';
+        esContainer.style.display = 'block';
+        const box = document.getElementById('essay-answer-box');
+        box.value = activeExamSession.answers[q.id] || '';
+      }
+
+      document.getElementById('btn-prev-q').disabled = currentQuestionIndex === 0;
+      document.getElementById('btn-next-q').disabled = currentQuestionIndex === appState.questions.length - 1;
+    }
+
+    function selectPGOption(qId, optIdx) {
+      if (!activeExamSession || activeExamSession.locked) return;
+      activeExamSession.answers[qId] = optIdx;
+      persistDraft();
+      flashSavedIndicator();
+      renderCurrentQuestion();
+      renderNumberGrid();
+    }
+
+    function saveEssayAnswer(val) {
+      if (!activeExamSession || activeExamSession.locked) return;
+      const q = appState.questions[currentQuestionIndex];
+      activeExamSession.answers[q.id] = val;
+      persistDraft();
+      flashSavedIndicator();
+      renderNumberGrid();
+    }
+
+    function flashSavedIndicator() {
+      const ind = document.getElementById('q-save-indicator');
+      ind.textContent = '⏳ Menyimpan...';
+      setTimeout(() => {
+        ind.textContent = '✓ Tersimpan otomatis';
+      }, 250);
+    }
+
+    function changeQuestion(delta) {
+      const nextIdx = currentQuestionIndex + delta;
+      if (nextIdx >= 0 && nextIdx < appState.questions.length) {
+        currentQuestionIndex = nextIdx;
+        renderCurrentQuestion();
+        renderNumberGrid();
+      }
+    }
+
+    function promptFinishExam() {
+      if (!activeExamSession || activeExamSession.locked) return;
+
+      // Hitung soal yang belum dijawab
+      const unansweredNums = [];
+      appState.questions.forEach((q, idx) => {
+        const ans = activeExamSession.answers[q.id];
+        const isAns = q.type === 'PG'
+          ? (ans !== undefined && ans !== null)
+          : (typeof ans === 'string' && ans.trim().length > 0);
+        if (!isAns) unansweredNums.push(idx + 1);
+      });
+
+      let warningHtml = '';
+      if (unansweredNums.length > 0) {
+        warningHtml = `
+          <div class="alert-box" style="background:var(--danger-light); border-color:var(--danger); color:#991b1b;">
+            <strong>⚠️ Perhatian! Masih ada ${unansweredNums.length} soal yang BELUM dijawab:</strong><br/>
+            Nomor soal: <strong>${unansweredNums.join(', ')}</strong>
+          </div>`;
+      } else {
+        warningHtml = `<div class="info-box"><strong>✔ Seluruh 35 soal telah dijawab dengan lengkap.</strong></div>`;
+      }
+
+      showCustomModal(
+        'Konfirmasi Penyelesaian Ujian',
+        `${warningHtml}
+         <p style="font-size:0.92rem;">Apakah Anda yakin ingin mengakhiri ujian sekarang? Setelah menekan tombol <strong>Ya, Selesai & Kunci Jawaban</strong>, seluruh jawaban akan dikunci permanen dan tidak dapat diubah kembali.</p>`,
+        `<button class="btn btn-outline" onclick="closeModal()">Kembali Periksa Jawaban</button>
+         <button class="btn btn-danger" onclick="finalizeAndLockExam(false)">Ya, Selesai & Kunci Jawaban</button>`
+      );
+    }
+
+    function finalizeAndLockExam(isAutoTimeout) {
+      closeModal();
+      stopAlarmSound();
+      isScreenLockedByViolation = false;
+      document.getElementById('violation-lock-overlay').classList.remove('active');
+      if (!activeExamSession || activeExamSession.locked) return;
+
+      if (timerInterval) clearInterval(timerInterval);
+      activeExamSession.locked = true;
+
+      // Hitung nilai Pilihan Ganda otomatis
+      let pgScore = 0;
+      let pgCorrectCount = 0;
+      const essayScores = {};
+
+      appState.questions.forEach(q => {
+        if (q.type === 'PG') {
+          const userAns = activeExamSession.answers[q.id];
+          if (userAns !== undefined && userAns === q.answer) {
+            pgScore += Number(q.points || 2);
+            pgCorrectCount++;
+          }
+        } else {
+          essayScores[q.id] = null; // Menunggu penilaian guru
+        }
+      });
+
+      const submissionRecord = {
+        id: 'SUB-' + Date.now(),
+        name: activeExamSession.name,
+        nis: activeExamSession.nis,
+        className: activeExamSession.className,
+        participantNo: activeExamSession.participantNo,
+        answers: { ...activeExamSession.answers },
+        pgScore: pgScore,
+        pgCorrectCount: pgCorrectCount,
+        essayScores: essayScores,
+        essayTotal: 0,
+        essayGraded: false,
+        finalScore: pgScore,
+        violations: activeExamSession.violations || 0,
+        locked: true,
+        submittedAt: new Date().toLocaleString('id-ID')
+      };
+
+      // Cegah duplikasi NIS
+      appState.submissions = appState.submissions.filter(s => s.nis.toLowerCase() !== submissionRecord.nis.toLowerCase());
+      appState.submissions.push(submissionRecord);
+      saveState();
+
+      // Hapus draft sementara
+      try {
+        localStorage.removeItem(`DRAFT_EXAM_${activeExamSession.nis.toLowerCase()}`);
+      } catch (e) {}
+
+      // Reset tampilan ruang ujian
+      document.getElementById('exam-workspace').style.display = 'none';
+      document.getElementById('exam-login-box').style.display = 'block';
+      document.getElementById('student-identity-form').reset();
+      activeExamSession = null;
+
+      const titleMsg = isAutoTimeout ? '⏱ Waktu Ujian Habis!' : '✔ Ujian Berhasil Diselesaikan!';
+      showCustomModal(
+        titleMsg,
+        `<p>Terima kasih, <strong>${escapeHTML(submissionRecord.name)}</strong>. Jawaban Anda telah berhasil dikunci dan tersimpan di sistem.</p>
+         <div class="info-box" style="margin-top:0.75rem;">
+           <p><strong>Nilai Pilihan Ganda:</strong> ${submissionRecord.pgScore} poin (Benar ${submissionRecord.pgCorrectCount} dari 30 soal)</p>
+           <p><strong>Status Essay:</strong> Menunggu penilaian Guru Mata Pelajaran (${appState.settings.teacher})</p>
+         </div>`,
+        `<button class="btn btn-primary" onclick="closeModal(); navigate('view-hasil');">Lihat Hasil & Sertifikat</button>`
+      );
+    }
+
+    /* ========================================================================
+       5. PENILAIAN, PREDIKAT & HALAMAN HASIL PESERTA
+       ======================================================================== */
+    function getPredikat(score) {
+      const s = appState.settings;
+      if (score >= s.predA) return { code: 'A', label: 'A (Sangat Baik)', badge: 'badge-green' };
+      if (score >= s.predB) return { code: 'B', label: 'B (Baik)', badge: 'badge-tosca' };
+      if (score >= s.predC) return { code: 'C', label: 'C (Cukup / Tuntas)', badge: 'badge-ocean' };
+      return { code: 'D', label: 'D (Belum Tuntas KKTP)', badge: 'badge-danger' };
+    }
+
+    function renderHasilTable() {
+      const tbody = document.getElementById('hasil-table-body');
+      const query = (document.getElementById('search-hasil-input').value || '').toLowerCase();
+
+      const filtered = appState.submissions.filter(sub =>
+        sub.name.toLowerCase().includes(query) || sub.nis.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Belum ada data hasil ujian peserta yang tersimpan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((sub, idx) => {
+        const pred = getPredikat(sub.finalScore);
+        const essayInfo = sub.essayGraded
+          ? `<span class="badge badge-green">Dinilai (${sub.essayTotal} poin)</span>`
+          : `<span class="badge badge-warning">Menunggu Koreksi Guru</span>`;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(sub.name)}</strong><br/><small style="color:var(--text-muted);">No: ${escapeHTML(sub.participantNo)}</small></td>
+            <td>${escapeHTML(sub.nis)}</td>
+            <td>${escapeHTML(sub.className)}</td>
+            <td><strong>${sub.pgScore}</strong> / 60</td>
+            <td>${essayInfo}</td>
+            <td><strong style="font-size:1rem; color:var(--navy);">${sub.finalScore}</strong> / 100</td>
+            <td><span class="badge ${pred.badge}">${pred.label}</span></td>
+            <td style="font-size:0.8rem;">${sub.submittedAt}</td>
+            <td class="no-print">
+              <button class="btn btn-outline btn-sm" onclick="printIndividualResult('${sub.id}')">🖨️ Cetak Hasil</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function printIndividualResult(subId) {
+      const sub = appState.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      const st = appState.settings;
+      const pred = getPredikat(sub.finalScore);
+
+      const area = document.getElementById('individual-print-area');
+      const content = document.getElementById('individual-print-content');
+
+      content.innerHTML = `
+        <div style="border:2px solid var(--navy); padding:1.5rem; border-radius:8px;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:1rem; border-bottom:2px solid var(--ocean); padding-bottom:0.85rem; margin-bottom:1rem;">
+            ${getSchoolLogoSVG(54)}
+            <div style="text-align:left;">
+              <h2 style="color:var(--navy); font-size:1.25rem; margin:0;">${escapeHTML(st.school)}</h2>
+              <p style="font-weight:700; color:var(--ocean); margin:2px 0;">${escapeHTML(st.appName)}</p>
+              <p style="font-size:0.86rem; margin:0;">Bukti Hasil Evaluasi Belajar Peserta Didik</p>
+            </div>
+          </div>
+          <table style="margin-bottom:1rem;">
+            <tr><th style="width:35%;">Nama Peserta</th><td><strong>${escapeHTML(sub.name)}</strong></td></tr>
+            <tr><th>NIS / NISN</th><td>${escapeHTML(sub.nis)}</td></tr>
+            <tr><th>Kelas / Nomor Peserta</th><td>${escapeHTML(sub.className)} / ${escapeHTML(sub.participantNo)}</td></tr>
+            <tr><th>Mata Pelajaran</th><td>${escapeHTML(st.subject)} (${escapeHTML(st.classPhase)})</td></tr>
+            <tr><th>Tanggal Pelaksanaan</th><td>${escapeHTML(st.examDate || '01 Desember 2026')} (Selesai: ${sub.submittedAt})</td></tr>
+            <tr><th>Nilai Pilihan Ganda</th><td>${sub.pgScore} Poin (Benar ${sub.pgCorrectCount} dari 30 soal)</td></tr>
+            <tr><th>Nilai Essay</th><td>${sub.essayGraded ? sub.essayTotal + ' Poin' : 'Menunggu Penilaian Guru'}</td></tr>
+            <tr><th>Nilai Akhir & Predikat</th><td><strong>${sub.finalScore} / 100</strong> — <strong>${pred.label}</strong> (KKTP: ${st.kktp})</td></tr>
+          </table>
+          <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+            <div style="text-align:center; width:240px;">
+              <p style="font-size:0.86rem;">Guru Mata Pelajaran,</p>
+              <div style="height:55px;"></div>
+              <p style="font-weight:700; text-decoration:underline;">${escapeHTML(st.teacher)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      area.style.display = 'block';
+      area.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ========================================================================
+       6. SERTIFIKAT KEIKUTSERTAAN UJIAN
+       ======================================================================== */
+    function populateCertificateDropdown() {
+      const sel = document.getElementById('select-cert-student');
+      if (appState.submissions.length === 0) {
+        sel.innerHTML = '<option value="">-- Belum ada peserta yang menyelesaikan ujian --</option>';
+        document.getElementById('certificate-display-wrapper').innerHTML =
+          '<div class="card" style="text-align:center; color:var(--text-muted);">Sertifikat akan otomatis tersedia setelah peserta menyelesaikan ujian.</div>';
+        return;
+      }
+
+      sel.innerHTML = appState.submissions.map(sub =>
+        `<option value="${sub.id}">${escapeHTML(sub.name)} (${escapeHTML(sub.nis)}) - Nilai: ${sub.finalScore}</option>`
+      ).join('');
+      renderCertificate();
+    }
+
+    function renderCertificate() {
+      const sel = document.getElementById('select-cert-student');
+      const sub = appState.submissions.find(s => s.id === sel.value);
+      const wrap = document.getElementById('certificate-display-wrapper');
+
+      if (!sub) {
+        wrap.innerHTML = '';
+        return;
+      }
+
+      const st = appState.settings;
+      const pred = getPredikat(sub.finalScore);
+
+      wrap.innerHTML = `
+        <div class="certificate-frame">
+          <div class="cert-inner">
+            <div style="margin-bottom:0.5rem;">
+              ${getSchoolLogoSVG(74)}
+            </div>
+            <div style="font-size:0.95rem; font-weight:700; color:var(--tosca); letter-spacing:1.5px; text-transform:uppercase;">
+              ${escapeHTML(st.school)}
+            </div>
+            <div class="cert-title">SERTIFIKAT EVALUASI</div>
+            <p style="font-size:0.92rem; color:var(--text-muted);">Nomor Bukti: ${escapeHTML(sub.id)}</p>
+
+            <p style="margin-top:1.25rem; font-size:0.98rem;">Diberikan kepada peserta didik:</p>
+            <div class="cert-name">${escapeHTML(sub.name)}</div>
+            <p style="font-size:0.95rem; margin-bottom:1.1rem;">
+              NIS / NISN: <strong>${escapeHTML(sub.nis)}</strong> &nbsp;|&nbsp; Kelas: <strong>${escapeHTML(sub.className)}</strong>
+            </p>
+
+            <p style="max-width:650px; margin:0 auto 1.25rem; font-size:0.96rem; line-height:1.65;">
+              Telah mengikuti dan menyelesaikan <strong>SUMATIF AKHIR SEMESTER (SAS) GANJIL</strong><br/>
+              Tahun Pelajaran <strong>2026/2027</strong> pada Mata Pelajaran<br/>
+              <strong style="color:var(--navy); font-size:1.08rem;">${escapeHTML(st.subject)} (${escapeHTML(st.classPhase)})</strong>
+            </p>
+
+            <div style="display:inline-flex; gap:1.5rem; background:#f0f9ff; border:1.5px solid var(--ocean); padding:0.85rem 2rem; border-radius:10px; margin-bottom:1.5rem;">
+              <div>
+                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">NILAI AKHIR</div>
+                <div style="font-size:1.5rem; font-weight:800; color:var(--navy);">${sub.finalScore} / 100</div>
+              </div>
+              <div style="border-left:1px solid #cbd5e1; padding-left:1.5rem;">
+                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">PREDIKAT</div>
+                <div style="font-size:1.2rem; font-weight:800; color:var(--tosca); padding-top:4px;">${pred.label}</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:1.5rem; padding:0 1rem; text-align:left; font-size:0.88rem;">
+              <div>
+                <p>Tanggal Pelaksanaan Ujian:</p>
+                <strong>${escapeHTML(st.examDate || '01 Desember 2026')}</strong><br/>
+                <span style="font-size:0.78rem; color:var(--text-muted);">Waktu Selesai: ${sub.submittedAt} • KKTP: ${st.kktp}</span>
+              </div>
+              <div style="text-align:center;">
+                <p>Laimu, ${escapeHTML(st.examDate || '01 Desember 2026')}</p>
+                <p>Guru Mata Pelajaran,</p>
+                <div style="height:56px;"></div>
+                <p style="font-weight:800; color:var(--navy); text-decoration:underline;">${escapeHTML(st.teacher)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       7. AUTENTIKASI STAFF (GURU & ADMIN) + DASHBOARD GURU + PENILAIAN ESSAY
+       ======================================================================== */
+    function handleStaffLogin(e, role) {
+      e.preventDefault();
+      const st = appState.settings;
+      if (role === 'teacher') {
+        const u = document.getElementById('teacher-user').value.trim();
+        const p = document.getElementById('teacher-pass').value.trim();
+        if ((u === st.teacherUser && p === st.teacherPass) || (u === st.adminUser && p === st.adminPass)) {
+          staffRole = 'teacher';
+          renderTeacherDashboard();
+        } else {
+          showCustomModal('Login Gagal', '<p>Username atau password Guru tidak sesuai. (Default Guru: <code>masmianti</code> / <code>guru2026</code>)</p>');
+        }
+      } else if (role === 'admin') {
+        const u = document.getElementById('admin-user').value.trim();
+        const p = document.getElementById('admin-pass').value.trim();
+        if (u === st.adminUser && p === st.adminPass) {
+          staffRole = 'admin';
+          renderAdminPanel();
+        } else {
+          showCustomModal('Login Gagal', '<p>Username atau password Admin tidak sesuai. (Default Admin: <code>admin</code> / <code>waliwa2026</code>)</p>');
+        }
+      }
+    }
+
+    function logoutStaff() {
+      staffRole = null;
+      document.getElementById('teacher-login-gate').style.display = 'block';
+      document.getElementById('teacher-dashboard-content').style.display = 'none';
+      document.getElementById('admin-login-gate').style.display = 'block';
+      document.getElementById('admin-panel-content').style.display = 'none';
+    }
+
+    function renderTeacherDashboard() {
+      if (staffRole !== 'teacher' && staffRole !== 'admin') {
+        document.getElementById('teacher-login-gate').style.display = 'block';
+        document.getElementById('teacher-dashboard-content').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('teacher-login-gate').style.display = 'none';
+      document.getElementById('teacher-dashboard-content').style.display = 'block';
+
+      const subs = appState.submissions;
+      const totalReg = Math.max(appState.registeredStudents.length, subs.length);
+      const doneCount = subs.length;
+      const pendingCount = Math.max(0, totalReg - doneCount);
+
+      let avg = 0, maxScore = 0, minScore = 0;
+      if (doneCount > 0) {
+        const scores = subs.map(s => s.finalScore);
+        avg = scores.reduce((a, b) => a + b, 0) / doneCount;
+        maxScore = Math.max(...scores);
+        minScore = Math.min(...scores);
+      }
+
+      document.getElementById('stat-total').textContent = totalReg;
+      document.getElementById('stat-done').textContent = doneCount;
+      document.getElementById('stat-pending').textContent = pendingCount;
+      document.getElementById('stat-avg').textContent = avg.toFixed(1);
+      document.getElementById('stat-max').textContent = maxScore;
+      document.getElementById('stat-min').textContent = minScore;
+
+      drawScoreDistributionChart(subs);
+
+      const tbody = document.getElementById('teacher-recap-body');
+      if (subs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Belum ada peserta yang mengumpulkan jawaban ujian.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = subs.map((sub, idx) => {
+        const pred = getPredikat(sub.finalScore);
+        const esStatus = sub.essayGraded
+          ? `<span class="badge badge-green">${sub.essayTotal} / 40</span>`
+          : `<span class="badge badge-warning">Belum Dinilai</span>`;
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(sub.name)}</strong></td>
+            <td>${escapeHTML(sub.nis)}</td>
+            <td>${escapeHTML(sub.className)}</td>
+            <td>${sub.pgScore}</td>
+            <td>${esStatus}</td>
+            <td><strong>${sub.finalScore}</strong></td>
+            <td><span class="badge ${pred.badge}">${pred.label}</span></td>
+            <td>${sub.violations > 0 ? `<span class="badge badge-danger">${sub.violations}x</span>` : '0x'}</td>
+            <td class="no-print">
+              <button class="btn btn-primary btn-sm" onclick="openEssayGradingModal('${sub.id}')">✏️ Nilai Essay</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function drawScoreDistributionChart(subs) {
+      const canvas = document.getElementById('scoreChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Kategori rentang nilai
+      const bins = [
+        { label: '< 60 (Kurang)', count: 0, color: '#dc2626' },
+        { label: '60 - 74 (Cukup)', count: 0, color: '#d97706' },
+        { label: '75 - 84 (Baik)', count: 0, color: '#0e6ba8' },
+        { label: '85 - 100 (Sangat Baik)', count: 0, color: '#0d9488' }
+      ];
+
+      subs.forEach(s => {
+        if (s.finalScore < 60) bins[0].count++;
+        else if (s.finalScore < 75) bins[1].count++;
+        else if (s.finalScore < 85) bins[2].count++;
+        else bins[3].count++;
+      });
+
+      const maxVal = Math.max(5, ...bins.map(b => b.count));
+      const padLeft = 60, padBottom = 45, padTop = 25, padRight = 30;
+      const chartW = canvas.width - padLeft - padRight;
+      const chartH = canvas.height - padTop - padBottom;
+
+      // Sumbu X dan Y
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop);
+      ctx.lineTo(padLeft, padTop + chartH);
+      ctx.lineTo(padLeft + chartW, padTop + chartH);
+      ctx.stroke();
+
+      // Grid horizontal
+      ctx.font = '12px Segoe UI, sans-serif';
+      ctx.fillStyle = '#475569';
+      for (let i = 0; i <= 5; i++) {
+        const val = Math.round((maxVal / 5) * i);
+        const y = padTop + chartH - (chartH * (i / 5));
+        ctx.fillText(val, 25, y + 4);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + chartW, y);
+        ctx.stroke();
+      }
+
+      // Batang Grafik
+      const barSlot = chartW / bins.length;
+      const barWidth = Math.min(95, barSlot * 0.55);
+
+      bins.forEach((b, idx) => {
+        const barH = (b.count / maxVal) * chartH;
+        const x = padLeft + idx * barSlot + (barSlot - barWidth) / 2;
+        const y = padTop + chartH - barH;
+
+        ctx.fillStyle = b.color;
+        ctx.fillRect(x, y, barWidth, barH);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 13px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${b.count} Siswa`, x + barWidth / 2, y - 6);
+
+        ctx.font = '12px Segoe UI, sans-serif';
+        ctx.fillStyle = '#334155';
+        ctx.fillText(b.label, x + barWidth / 2, padTop + chartH + 22);
+      });
+      ctx.textAlign = 'left';
+    }
+
+    function openEssayGradingModal(subId) {
+      const sub = appState.submissions.find(s => s.id === subId);
+      if (!sub) return;
+
+      const essayQuestions = appState.questions.filter(q => q.type === 'ESSAY');
+      let html = `
+        <p style="margin-bottom:0.75rem;">Peserta: <strong>${escapeHTML(sub.name)}</strong> (${escapeHTML(sub.nis)}) | Nilai PG: <strong>${sub.pgScore}</strong></p>
+        <form id="essay-grade-form" onsubmit="saveEssayGrades(event, '${sub.id}')">
+      `;
+
+      essayQuestions.forEach((q, idx) => {
+        const studentAns = sub.answers[q.id] || '(Tidak dijawab oleh peserta)';
+        const currentScore = sub.essayScores && sub.essayScores[q.id] !== null ? sub.essayScores[q.id] : 0;
+        const maxPts = Number(q.points || 8);
+
+        html += `
+          <div style="border:1.5px solid #cbd5e1; border-radius:8px; padding:0.9rem; margin-bottom:0.9rem; background:#f8fafc;">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:0.35rem;">Essay #${idx + 1} (${q.level} • ${q.tp})</div>
+            <div style="font-size:0.86rem; margin-bottom:0.5rem;">${q.text}</div>
+            <div style="background:#ffffff; border:1px solid #e2e8f0; padding:0.65rem; border-radius:6px; margin-bottom:0.5rem;">
+              <strong style="font-size:0.8rem; color:var(--ocean);">Jawaban Peserta:</strong><br/>
+              <span style="font-size:0.88rem; white-space:pre-wrap;">${escapeHTML(studentAns)}</span>
+            </div>
+            <div style="background:#f0fdfa; border-left:3px solid var(--tosca); padding:0.5rem 0.7rem; font-size:0.8rem; margin-bottom:0.6rem;">
+              <strong>Rubrik Penilaian Guru:</strong> ${escapeHTML(q.rubric || '')}
+            </div>
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <label style="font-weight:700; font-size:0.85rem;">Skor Essay (0 – ${maxPts} poin):</label>
+              <input type="number" name="score_${q.id}" class="form-control" style="max-width:110px;" min="0" max="${maxPts}" step="0.5" value="${currentScore}" required />
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button type="submit" class="btn btn-success">💾 Simpan Nilai Essay</button>
+        </div>
+        </form>
+      `;
+
+      showCustomModal('📝 Lembar Koreksi & Penilaian Essay', html);
+    }
+
+    function saveEssayGrades(e, subId) {
+      e.preventDefault();
+      const sub = appState.submissions.find(s => s.id === subId);
+      if (!sub) return;
+
+      const formData = new FormData(e.target);
+      const essayQuestions = appState.questions.filter(q => q.type === 'ESSAY');
+      let totalEssay = 0;
+
+      essayQuestions.forEach(q => {
+        const val = parseFloat(formData.get(`score_${q.id}`)) || 0;
+        sub.essayScores[q.id] = val;
+        totalEssay += val;
+      });
+
+      sub.essayTotal = Math.round(totalEssay * 10) / 10;
+      sub.essayGraded = true;
+      sub.finalScore = Math.round((sub.pgScore + sub.essayTotal) * 10) / 10;
+
+      saveState();
+      closeModal();
+      renderTeacherDashboard();
+    }
+
+    /* ========================================================================
+       8. PANEL ADMIN (PENGATURAN, BANK SOAL CRUD, PESERTA, BACKUP/RESTORE)
+       ======================================================================== */
+    function renderAdminPanel() {
+      if (staffRole !== 'admin') {
+        document.getElementById('admin-login-gate').style.display = 'block';
+        document.getElementById('admin-panel-content').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('admin-login-gate').style.display = 'none';
+      document.getElementById('admin-panel-content').style.display = 'block';
+
+      // Isi form pengaturan
+      const s = appState.settings;
+      document.getElementById('set-app-name').value = s.appName;
+      document.getElementById('set-school').value = s.school;
+      document.getElementById('set-subject').value = s.subject;
+      document.getElementById('set-class').value = s.classPhase;
+      document.getElementById('set-sem-year').value = s.semYear;
+      document.getElementById('set-exam-date').value = s.examDate || '01 Desember 2026';
+      document.getElementById('set-teacher').value = s.teacher;
+      document.getElementById('set-duration').value = s.durationMinutes;
+      document.getElementById('set-active').value = String(s.isExamActive);
+      document.getElementById('set-unlock-pin').value = s.unlockPin || '2026';
+      document.getElementById('set-kktp').value = s.kktp;
+      document.getElementById('set-pred-a').value = s.predA;
+      document.getElementById('set-pred-b').value = s.predB;
+      document.getElementById('set-pred-c').value = s.predC;
+
+      renderAdminQuestionsTable();
+      renderAdminStudentsTable();
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll('.admin-tab-pane').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).style.display = 'block';
+      btnEl.classList.add('active');
+    }
+
+    function saveExamSettings(e) {
+      e.preventDefault();
+      const s = appState.settings;
+      s.appName = document.getElementById('set-app-name').value.trim();
+      s.school = document.getElementById('set-school').value.trim();
+      s.subject = document.getElementById('set-subject').value.trim();
+      s.classPhase = document.getElementById('set-class').value.trim();
+      s.semYear = document.getElementById('set-sem-year').value.trim();
+      s.examDate = document.getElementById('set-exam-date').value.trim() || '01 Desember 2026';
+      s.teacher = document.getElementById('set-teacher').value.trim();
+      s.durationMinutes = parseInt(document.getElementById('set-duration').value, 10) || 120;
+      s.isExamActive = document.getElementById('set-active').value === 'true';
+      s.unlockPin = document.getElementById('set-unlock-pin').value.trim() || '2026';
+      s.kktp = parseInt(document.getElementById('set-kktp').value, 10) || 75;
+      s.predA = parseInt(document.getElementById('set-pred-a').value, 10) || 90;
+      s.predB = parseInt(document.getElementById('set-pred-b').value, 10) || 80;
+      s.predC = parseInt(document.getElementById('set-pred-c').value, 10) || 75;
+
+      saveState();
+      syncIdentityUI();
+      showCustomModal('Berhasil Disimpan', '<p>Pengaturan identitas ujian, durasi, status ujian, dan KKTP telah diperbarui.</p>');
+    }
+
+    function renderAdminQuestionsTable() {
+      const qs = appState.questions;
+      const pgCount = qs.filter(q => q.type === 'PG').length;
+      const esCount = qs.filter(q => q.type === 'ESSAY').length;
+      const totalPts = qs.reduce((acc, q) => acc + Number(q.points || 0), 0);
+
+      document.getElementById('bank-soal-summary').innerHTML =
+        `<strong>Total Bank Soal: ${qs.length} Butir</strong> (${pgCount} Pilihan Ganda & ${esCount} Essay) • <strong>Total Bobot Maksimal: ${totalPts} Poin</strong>`;
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const tbody = document.getElementById('admin-questions-body');
+
+      tbody.innerHTML = qs.map((q, idx) => {
+        const keyDisplay = q.type === 'PG'
+          ? `<span class="badge badge-green">Kunci: ${letters[q.answer]}</span><br/><small style="color:var(--text-muted);">${escapeHTML(q.explanation || '')}</small>`
+          : `<span class="badge badge-tosca">Rubrik Essay</span><br/><small style="color:var(--text-muted);">${escapeHTML(q.rubric || '')}</small>`;
+
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><span class="badge ${q.type === 'PG' ? 'badge-ocean' : 'badge-tosca'}">${q.type}</span></td>
+            <td style="font-size:0.8rem;">${escapeHTML(q.level)}</td>
+            <td><span class="badge badge-green">${escapeHTML(q.tp)}</span></td>
+            <td>
+              <div style="font-size:0.86rem;">${q.text}</div>
+              <small style="color:var(--ocean);">Indikator: ${escapeHTML(q.indicator || '-')}</small>
+            </td>
+            <td style="max-width:250px;">${keyDisplay}</td>
+            <td><strong>${q.points}</strong></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="openQuestionModal(${idx})">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${idx})">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openQuestionModal(editIndex = null) {
+      const isEdit = editIndex !== null;
+      const q = isEdit ? appState.questions[editIndex] : {
+        id: 'Q' + (appState.questions.length + 1),
+        type: 'PG',
+        level: 'Level 1 (Pengetahuan/Pemahaman)',
+        tp: 'TP 1',
+        indicator: '',
+        text: '',
+        options: ['', '', '', '', ''],
+        answer: 0,
+        points: 2,
+        explanation: '',
+        rubric: ''
+      };
+
+      const opts = q.options || ['', '', '', '', ''];
+
+      const html = `
+        <form onsubmit="saveQuestionForm(event, ${isEdit ? editIndex : 'null'})">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tipe Soal</label>
+              <select id="qm-type" class="form-control" onchange="toggleQuestionModalFields(this.value)">
+                <option value="PG" ${q.type === 'PG' ? 'selected' : ''}>Pilihan Ganda (PG)</option>
+                <option value="ESSAY" ${q.type === 'ESSAY' ? 'selected' : ''}>Essay / Uraian</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Level Kognitif</label>
+              <select id="qm-level" class="form-control">
+                <option value="Level 1 (Pengetahuan/Pemahaman)" ${q.level.includes('Level 1') ? 'selected' : ''}>Level 1 (Pengetahuan/Pemahaman)</option>
+                <option value="Level 2 (Penerapan/Aplikasi)" ${q.level.includes('Level 2') ? 'selected' : ''}>Level 2 (Penerapan/Aplikasi)</option>
+                <option value="Level 3 (Penalaran/HOTS)" ${q.level.includes('Level 3') ? 'selected' : ''}>Level 3 (Penalaran/HOTS)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tujuan Pembelajaran</label>
+              <select id="qm-tp" class="form-control">
+                <option value="TP 1" ${q.tp === 'TP 1' ? 'selected' : ''}>TP 1 (Teknik Pengambilan Sampel)</option>
+                <option value="TP 2" ${q.tp === 'TP 2' ? 'selected' : ''}>TP 2 (Kelayakan Parameter & Baku Mutu)</option>
+                <option value="TP 3" ${q.tp === 'TP 3' ? 'selected' : ''}>TP 3 (Pengelolaan Kualitas Air Kolam)</option>
+                <option value="TP 4" ${q.tp === 'TP 4' ? 'selected' : ''}>TP 4 (Krisis Kualitas Air & Penyakit)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Bobot Poin Soal</label>
+              <input type="number" id="qm-points" class="form-control" min="1" max="20" step="0.5" value="${q.points}" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Indikator Soal</label>
+            <input type="text" id="qm-indicator" class="form-control" value="${escapeAttr(q.indicator || '')}" required />
+          </div>
+
+          <div class="form-group">
+            <label>Teks Pertanyaan / Stimulus Soal</label>
+            <textarea id="qm-text" class="form-control" required>${escapeHTML(q.text)}</textarea>
+          </div>
+
+          <div id="qm-pg-fields" style="display:${q.type === 'PG' ? 'block' : 'none'};">
+            <div class="form-group"><label>Pilihan A</label><input type="text" id="qm-opt-0" class="form-control" value="${escapeAttr(opts[0] || '')}" /></div>
+            <div class="form-group"><label>Pilihan B</label><input type="text" id="qm-opt-1" class="form-control" value="${escapeAttr(opts[1] || '')}" /></div>
+            <div class="form-group"><label>Pilihan C</label><input type="text" id="qm-opt-2" class="form-control" value="${escapeAttr(opts[2] || '')}" /></div>
+            <div class="form-group"><label>Pilihan D</label><input type="text" id="qm-opt-3" class="form-control" value="${escapeAttr(opts[3] || '')}" /></div>
+            <div class="form-group"><label>Pilihan E</label><input type="text" id="qm-opt-4" class="form-control" value="${escapeAttr(opts[4] || '')}" /></div>
+            <div class="form-group">
+              <label>Kunci Jawaban Benar</label>
+              <select id="qm-answer" class="form-control">
+                <option value="0" ${q.answer === 0 ? 'selected' : ''}>A</option>
+                <option value="1" ${q.answer === 1 ? 'selected' : ''}>B</option>
+                <option value="2" ${q.answer === 2 ? 'selected' : ''}>C</option>
+                <option value="3" ${q.answer === 3 ? 'selected' : ''}>D</option>
+                <option value="4" ${q.answer === 4 ? 'selected' : ''}>E</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pembahasan Kunci Jawaban</label>
+              <textarea id="qm-explanation" class="form-control">${escapeHTML(q.explanation || '')}</textarea>
+            </div>
+          </div>
+
+          <div id="qm-essay-fields" style="display:${q.type === 'ESSAY' ? 'block' : 'none'};">
+            <div class="form-group">
+              <label>Rubrik & Pedoman Penskoran Essay</label>
+              <textarea id="qm-rubric" class="form-control">${escapeHTML(q.rubric || '')}</textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+            <button type="button" class="btn btn-outline" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-primary">💾 Simpan Soal</button>
+          </div>
+        </form>
+      `;
+
+      showCustomModal(isEdit ? `Edit Soal No. ${editIndex + 1}` : 'Tambah Soal Baru', html);
+    }
+
+    function toggleQuestionModalFields(type) {
+      document.getElementById('qm-pg-fields').style.display = type === 'PG' ? 'block' : 'none';
+      document.getElementById('qm-essay-fields').style.display = type === 'ESSAY' ? 'block' : 'none';
+      document.getElementById('qm-points').value = type === 'PG' ? 2 : 8;
+    }
+
+    function saveQuestionForm(e, editIndex) {
+      e.preventDefault();
+      const type = document.getElementById('qm-type').value;
+      const newObj = {
+        id: editIndex !== null ? appState.questions[editIndex].id : 'Q' + Date.now(),
+        type,
+        level: document.getElementById('qm-level').value,
+        tp: document.getElementById('qm-tp').value,
+        indicator: document.getElementById('qm-indicator').value.trim(),
+        text: document.getElementById('qm-text').value.trim(),
+        points: parseFloat(document.getElementById('qm-points').value) || (type === 'PG' ? 2 : 8),
+        options: [
+          document.getElementById('qm-opt-0').value.trim(),
+          document.getElementById('qm-opt-1').value.trim(),
+          document.getElementById('qm-opt-2').value.trim(),
+          document.getElementById('qm-opt-3').value.trim(),
+          document.getElementById('qm-opt-4').value.trim()
+        ],
+        answer: parseInt(document.getElementById('qm-answer').value, 10) || 0,
+        explanation: document.getElementById('qm-explanation').value.trim(),
+        rubric: document.getElementById('qm-rubric').value.trim()
+      };
+
+      if (editIndex !== null) {
+        appState.questions[editIndex] = newObj;
+      } else {
+        appState.questions.push(newObj);
+      }
+
+      saveState();
+      closeModal();
+      renderAdminQuestionsTable();
+      syncIdentityUI();
+    }
+
+    function deleteQuestion(idx) {
+      showCustomModal(
+        'Konfirmasi Hapus Soal',
+        `<p>Apakah Anda yakin ingin menghapus <strong>Soal No. ${idx + 1}</strong> dari bank soal?</p>`,
+        `<button class="btn btn-outline" onclick="closeModal()">Batal</button>
+         <button class="btn btn-danger" onclick="executeDeleteQuestion(${idx})">Ya, Hapus Soal</button>`
+      );
+    }
+
+    function executeDeleteQuestion(idx) {
+      appState.questions.splice(idx, 1);
+      saveState();
+      closeModal();
+      renderAdminQuestionsTable();
+      syncIdentityUI();
+    }
+
+    function addRegisteredStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const nis = document.getElementById('reg-nis').value.trim();
+      const className = document.getElementById('reg-class').value.trim();
+      const participantNo = document.getElementById('reg-num').value.trim();
+
+      appState.registeredStudents.push({ name, nis, className, participantNo });
+      saveState();
+      e.target.reset();
+      renderAdminStudentsTable();
+    }
+
+    function renderAdminStudentsTable() {
+      const tbody = document.getElementById('admin-students-body');
+      tbody.innerHTML = appState.registeredStudents.map((st, idx) => {
+        const done = appState.submissions.some(sub => sub.nis.toLowerCase() === st.nis.toLowerCase());
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHTML(st.name)}</strong></td>
+            <td>${escapeHTML(st.nis)}</td>
+            <td>${escapeHTML(st.className)}</td>
+            <td>${escapeHTML(st.participantNo)}</td>
+            <td>${done ? '<span class="badge badge-green">Sudah Ujian</span>' : '<span class="badge badge-warning">Belum Ujian</span>'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="removeRegisteredStudent(${idx})">Hapus</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function removeRegisteredStudent(idx) {
+      appState.registeredStudents.splice(idx, 1);
+      saveState();
+      renderAdminStudentsTable();
+    }
+
+    /* ========================================================================
+       9. EKSPOR CSV, BACKUP JSON, RESTORE & RESET DATA
+       ======================================================================== */
+    function exportCSV() {
+      if (appState.submissions.length === 0) {
+        showCustomModal('Data Kosong', '<p>Belum ada data hasil ujian peserta untuk diunduh.</p>');
+        return;
+      }
+
+      const headers = ['No', 'Nama Peserta', 'NIS/NISN', 'Kelas', 'No Peserta', 'Benar PG', 'Nilai PG', 'Nilai Essay', 'Status Essay', 'Nilai Akhir', 'Predikat', 'Pelanggaran Tab', 'Waktu Selesai'];
+      const rows = appState.submissions.map((sub, i) => {
+        const pred = getPredikat(sub.finalScore).label;
+        return [
+          i + 1,
+          `"${sub.name.replace(/"/g, '""')}"`,
+          `"${sub.nis}"`,
+          `"${sub.className}"`,
+          `"${sub.participantNo}"`,
+          sub.pgCorrectCount,
+          sub.pgScore,
+          sub.essayTotal,
+          sub.essayGraded ? 'Sudah Dinilai' : 'Belum Dinilai',
+          sub.finalScore,
+          `"${pred}"`,
+          sub.violations || 0,
+          `"${sub.submittedAt}"`
+        ].join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      triggerDownload(csvContent, 'Rekap_Nilai_SAS_Ganjil_2026_SMK_Waliwa_Laimu.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function backupJSON() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      triggerDownload(jsonStr, `Backup_SAS_Ganjil_2026_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+    }
+
+    function restoreJSON() {
+      const input = document.getElementById('restore-file-input');
+      if (!input.files || !input.files[0]) {
+        showCustomModal('Pilih File', '<p>Silakan pilih file backup berformat <strong>.json</strong> terlebih dahulu.</p>');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported && imported.settings && Array.isArray(imported.questions)) {
+            appState = imported;
+            saveState();
+            syncIdentityUI();
+            renderAdminPanel();
+            showCustomModal('Restore Berhasil', '<p>Seluruh data pengaturan, bank soal, peserta, dan hasil ujian berhasil dipulihkan.</p>');
+          } else {
+            throw new Error('Struktur JSON tidak valid');
+          }
+        } catch (err) {
+          showCustomModal('Gagal Restore', '<p>File backup tidak valid atau rusak. Pastikan menggunakan file JSON hasil ekspor aplikasi ini.</p>');
+        }
+      };
+      reader.readAsText(input.files[0]);
+    }
+
+    function confirmResetSubmissions() {
+      showCustomModal(
+        '⚠️ Hapus Seluruh Jawaban Peserta?',
+        '<p>Tindakan ini akan menghapus seluruh rekaman jawaban dan nilai peserta dari perangkat ini, namun tetap mempertahankan Bank Soal dan Pengaturan.</p>',
+        `<button class="btn btn-outline" onclick="closeModal()">Batal</button>
+         <button class="btn btn-danger" onclick="executeResetSubmissions()">Ya, Hapus Jawaban Peserta</button>`
+      );
+    }
+
+    function executeResetSubmissions() {
+      appState.submissions = [];
+      saveState();
+      closeModal();
+      renderAdminPanel();
+      showCustomModal('Berhasil', '<p>Seluruh data jawaban peserta telah dikosongkan.</p>');
+    }
+
+    function confirmFactoryReset() {
+      showCustomModal(
+        '⚠️ Reset Total ke Pengaturan Awal?',
+        '<p>Seluruh data ujian, hasil peserta, dan perubahan bank soal akan dihapus dan dikembalikan ke 35 soal standar awal SAS Ganjil 2026/2027.</p>',
+        `<button class="btn btn-outline" onclick="closeModal()">Batal</button>
+         <button class="btn btn-danger" onclick="executeFactoryReset()">Ya, Reset Total</button>`
+      );
+    }
+
+    function executeFactoryReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        settings: { ...DEFAULT_SETTINGS },
+        questions: JSON.parse(JSON.stringify(INITIAL_QUESTIONS)),
+        registeredStudents: [],
+        submissions: []
+      };
+      saveState();
+      syncIdentityUI();
+      closeModal();
+      renderAdminPanel();
+      showCustomModal('Reset Selesai', '<p>Sistem berhasil dikembalikan ke kondisi awal pabrik dengan 35 soal lengkap.</p>');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ========================================================================
+       10. UTILITAS MODAL & KEAMANAN TEKS (PENGGANTI ALERT/CONFIRM)
+       ======================================================================== */
+    function showCustomModal(title, bodyHtml, footerHtml = `<button class="btn btn-primary" onclick="closeModal()">Tutup</button>`) {
+      const backdrop = document.getElementById('universal-modal');
+      const box = document.getElementById('modal-box-content');
+      box.innerHTML = `
+        <div class="card-header">
+          <h3 class="card-title">${title}</h3>
+        </div>
+        <div style="margin-bottom:1.25rem;">${bodyHtml}</div>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; flex-wrap:wrap;">
+          ${footerHtml}
+        </div>
+      `;
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('universal-modal').classList.remove('open');
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str).replace(/`/g, '&#96;');
+    }
+
+    function getSchoolLogoSVG(size = 56) {
+      const h = Math.round(size * 1.1);
+      return `<svg width="${size}" height="${h}" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;">
+        <path d="M100 14 C132 14 156 26 164 42 L164 118 C164 156 135 186 100 206 C65 186 36 156 36 118 L36 42 C44 26 68 14 100 14 Z" fill="#29a8e0" stroke="#0369a1" stroke-width="3"/>
+        <rect x="20" y="38" width="160" height="26" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        <text x="100" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="9.5" fill="#0f172a" text-anchor="middle">SEKOLAH MENENGAH KEJURUAN</text>
+        <path d="M106 72 C114 70 118 76 115 84 C122 94 121 112 111 126 C105 134 100 141 97 141 C93 141 88 128 86 112 C84 95 92 80 106 72 Z" fill="#facc15" stroke="#422006" stroke-width="2.5"/>
+        <path d="M89 96 L115 86 M87 108 L118 96 M88 120 L115 110 M92 130 L109 124" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M96 78 L99 87 M102 74 L104 83" stroke="#422006" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M32 140 Q52 131 72 140 T112 140 T152 140 Q162 144 168 140" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M36 146 Q56 137 76 146 T116 146 T156 146" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="34" y="153" width="132" height="25" rx="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+        <text x="100" y="169" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#0f172a" text-anchor="middle">SMK WALIWA LAIMU</text>
+      </svg>`;
+    }
+
+    // Inisialisasi saat aplikasi dibuka
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncIdentityUI();
+    });
+  </script>
+</body>
+</html>
